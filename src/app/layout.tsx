@@ -4,6 +4,7 @@ import { CartDrawer } from "@/components/cart-drawer";
 import { ShoppingAssistant } from "@/components/chat";
 import { Header } from "@/components/header";
 import { LocationPicker } from "@/components/location-picker";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Providers } from "@/components/providers";
 import { aiEnabled } from "@/lib/ai/model";
 import { getLocation } from "@/lib/catalog";
@@ -15,21 +16,33 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: `${APP_NAME} — ${APP_TAGLINE}`,
-  description: "Groceries and essentials delivered in minutes, with an AI shopping assistant.",
+  description: "Premium grocery delivery with an AI shopping assistant. Fresh essentials, editorial curation, intelligent quick-commerce.",
+  icons: [{ url: "/logo-icon.svg", sizes: "64x64", type: "image/svg+xml" }],
+  openGraph: {
+    title: `${APP_NAME} — ${APP_TAGLINE}`,
+    description: "Premium grocery delivery with an AI shopping assistant.",
+    type: "website",
+  },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0f9d76" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1b5e20" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [location, user] = await Promise.all([getLocation(), currentUser().catch(() => null)]);
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="min-h-screen font-sans antialiased">
+      <html lang="en" className={`${inter.variable} antialiased`} suppressHydrationWarning>
+      <head />
+      <body className={`min-h-screen font-sans text-ink bg-surface transition-colors duration-300`}>
         <Providers initialLocation={location} aiEnabled={aiEnabled()} userEmail={user?.email ?? null}>
           <Header />
           <main className="mx-auto max-w-7xl px-4 py-6">{children}</main>
-          <footer className="mx-auto max-w-7xl px-4 pb-24 pt-10 text-xs text-zinc-500">
-            {APP_NAME} is a personal learning project. Prices, stores and deliveries are simulated.
+          <footer className="mx-auto max-w-7xl px-4 pb-24 pt-16">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-t border-border pt-8">
+              <p className="text-xs text-text-muted">
+                {APP_NAME} is a personal learning project. Prices, stores and deliveries are simulated.
+              </p>
+              <ThemeToggle />
+            </div>
           </footer>
           <CartDrawer />
           <LocationPicker />
