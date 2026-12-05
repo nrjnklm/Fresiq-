@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddButton, ProductRail } from "@/components/product";
+import { SmartImage } from "@/components/product-image";
 import { getCategories, getLocation, getProduct, similarProducts } from "@/lib/catalog";
 
 export const dynamic = "force-dynamic";
@@ -17,32 +18,79 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const attrs = Object.entries((product.attributes ?? {}) as Record<string, string>);
 
   return (
-    <div className="space-y-10">
-      <div className="grid gap-8 md:grid-cols-2">
-        <div className="flex aspect-square items-center justify-center rounded-2xl border border-zinc-200 bg-white text-[10rem]">{product.emoji}</div>
-        <div>
-          <nav className="mb-3 text-sm text-zinc-500">
-            <Link href="/">Home</Link> / {parent && <Link href={`/cn/${parent.slug}/${category?.id}`}>{category?.name}</Link>} / {product.name}
-          </nav>
-          <h1 className="text-2xl font-bold">{product.name}</h1>
-          <p className="mt-1 text-sm text-brand-700">{product.brand}</p>
+    <div className="page-container">
+      <nav className="breadcrumbs mb-4">
+        <Link href="/" className="breadcrumbs-link">
+          Home
+        </Link>
+        <span>/</span>
+        {parent && (
+          <>
+            <Link href={`/cn/${parent.slug}/${category?.id}`} className="breadcrumbs-link">
+              {category?.name}
+            </Link>
+            <span>/</span>
+          </>
+        )}
+        <span className="breadcrumbs-current">{product.name}</span>
+      </nav>
+
+      <div className="grid gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-1">
+          <div className="product-detail-image-wrapper">
+            <SmartImage
+              name={product.name}
+              alt={product.name}
+              className="product-detail-image"
+              priority
+              sizes="(max-width: 768px) 100vw, 33vw"
+            />
+          </div>
+          {variants.length > 0 && (
+            <div className="mt-4 flex gap-2">
+              {variants.slice(0, 4).map((v) => (
+                <button
+                  key={v.variantId}
+                  className="product-detail-variant-button"
+                >
+                  {v.unit.charAt(0)}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="lg:col-span-2 space-y-6">
+          <div>
+            <h1 className="headline text-3xl lg:text-5xl text-ink leading-tight">{product.name}</h1>
+            <p className="mt-2 text-base font-medium text-brand-700">{product.brand}</p>
+          </div>
 
           {!loc?.storeId ? (
-            <p className="mt-6 rounded-lg bg-amber-50 p-3 text-sm">Set your delivery location to see price and availability.</p>
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-5 text-sm">
+              <p className="font-medium text-amber-900">Set your delivery location to see price and availability.</p>
+            </div>
           ) : variants.length === 0 ? (
-            <p className="mt-6 rounded-lg bg-zinc-100 p-3 text-sm">Not sold at your nearest store.</p>
+            <div className="rounded-lg border border-border bg-surface p-5 text-sm">
+              <p className="text-text-muted">Not sold at your nearest store.</p>
+            </div>
           ) : (
-            <div className="mt-6 space-y-3">
-              <p className="text-sm font-semibold">Select unit</p>
+            <div className="space-y-4">
+              <p className="product-detail-section-title">Select unit</p>
               {variants.map((v) => (
-                <div key={v.variantId} className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-3">
+                <div key={v.variantId} className="product-detail-variant-group group">
                   <div>
-                    <p className="font-medium">{v.unit}</p>
-                    <p className="text-sm">
-                      <b>₹{v.price}</b> {v.mrp > v.price && <span className="text-zinc-400 line-through">MRP ₹{v.mrp}</span>}
-                      {v.mrp > v.price && <span className="ml-2 text-xs font-semibold text-accent">{Math.round(((v.mrp - v.price) / v.mrp) * 100)}% OFF</span>}
+                    <p className="product-detail-variant-unit">{v.unit}</p>
+                    <p className="mt-0.5 text-sm">
+                      <span className="product-detail-variant-price">{`₹${v.price}`}</span>
+                      {v.mrp > v.price && (
+                        <>
+                          <span className="product-detail-variant-mrp">{`MRP ₹${v.mrp}`}</span>
+                          <span className="product-detail-variant-discount">{Math.round(((v.mrp - v.price) / v.mrp) * 100)}% off</span>
+                        </>
+                      )}
                     </p>
-                    <p className="text-xs text-zinc-500">(Inclusive of all taxes)</p>
+                    <p className="mt-1 text-[10px] text-text-muted">Inclusive of all taxes</p>
                   </div>
                   <AddButton card={v} size="lg" />
                 </div>
@@ -50,15 +98,15 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             </div>
           )}
 
-          <div className="mt-8 space-y-2 text-sm">
-            <h2 className="font-semibold">Product details</h2>
-            <p className="text-zinc-700">{product.description}</p>
+          <div className="space-y-3">
+            <h2 className="product-detail-section-title">Product details</h2>
+            <p className="product-detail-description">{product.description}</p>
             {attrs.length > 0 && (
-              <dl className="grid grid-cols-2 gap-2 pt-2">
+              <dl className="product-detail-dl">
                 {attrs.map(([k, v]) => (
                   <div key={k}>
-                    <dt className="text-xs capitalize text-zinc-500">{k.replace(/_/g, " ")}</dt>
-                    <dd>{String(v)}</dd>
+                    <dt className="product-detail-dt">{k.replace(/_/g, " ")}</dt>
+                    <dd className="product-detail-dd">{String(v)}</dd>
                   </div>
                 ))}
               </dl>
@@ -66,9 +114,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </div>
         </div>
       </div>
+
       {similar.length > 0 && (
-        <section>
-          <h2 className="mb-3 text-lg font-bold">Similar products</h2>
+        <section className="similar-products-section">
+          <div className="page-header-section mb-6">
+            <h2 className="product-detail-rail-title">Complementary picks</h2>
+          </div>
           <ProductRail products={similar} />
         </section>
       )}

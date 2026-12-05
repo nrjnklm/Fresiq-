@@ -1,6 +1,6 @@
 # Setup guide
 
-From zero to a running Tezly on your computer.
+From zero to a running FRESIQ on your computer.
 
 ## What you need
 
@@ -18,7 +18,7 @@ No Docker is needed: the database is hosted by Supabase.
 ### 1. Install dependencies
 
 ```bash
-cd tezly            # the project folder
+cd grocy            # the project folder
 npm install
 ```
 

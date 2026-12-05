@@ -1,0 +1,23 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b5e20" />
+      <stop offset="100%" stop-color="#14532d" />
+    </linearGradient>
+  </defs>
+
+  <!-- Leaf behind cart -->
+  <path d="M8 18 Q-2 6 2 24 Q6 14 8 18" fill="url(#iconLeafGrad)" />
+  <!-- Fresh lime leaf in front -->
+  <path d="M10 14 Q18 2 24 14 Q16 10 10 14" fill="#86efac" />
+  <!-- Cart body -->
+  <rect x="14" y="26" width="24" height="14" rx="4" fill="#1b5e20" />
+  <!-- Cart handle -->
+  <path d="M16 26 Q12 20 12 24 L12 36 Q12 40 16 40" stroke="#1b5e20" stroke-width="3" fill="none" stroke-linecap="round" />
+  <!-- Wheels -->
+  <circle cx="15" cy="40" r="4" fill="#14532d" />
+  <circle cx="29" cy="40" r="4" fill="#14532d" />
+  <!-- Wheel highlights -->
+  <circle cx="15" cy="40" r="1.5" fill="#86efac" />
+  <circle cx="29" cy="40" r="1.5" fill="#86efac" />
+</svg>

@@ -1,6 +1,6 @@
-# Tezly — groceries in minutes
+# FRESIQ — Fresh groceries. Smarter living.
 
-A personal quick-commerce app (10-minute grocery delivery) with an AI shopping assistant.
+A premium quick-commerce app with an AI shopping assistant.
 It is built from the Blinkit reverse-engineering study in `../blinkit-study/`, but has its own name, design and data.
 
 **Stack:** Next.js 15 · TypeScript · Tailwind · Supabase (Postgres + PostGIS + pgvector + Auth) ·

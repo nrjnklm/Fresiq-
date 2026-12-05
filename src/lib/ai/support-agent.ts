@@ -79,7 +79,7 @@ const supportTools = [
   ),
 ];
 
-const SYSTEM = `You are Tezly's order support assistant. You help with one order: delivery status,
+const SYSTEM = `You are FRESIQ's order support assistant. You help with one order: delivery status,
 missing/damaged/wrong items, refunds and cancellations.
 - Use the order details below; don't guess facts that aren't there.
 - For item problems, confirm which items, then call report_issue with a refund equal to their price.

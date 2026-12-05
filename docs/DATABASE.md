@@ -1,6 +1,6 @@
 # Database setup (Supabase)
 
-Tezly uses **Supabase**: a hosted Postgres database plus login (Auth) and an automatic API.
+FRESIQ uses **Supabase**: a hosted Postgres database plus login (Auth) and an automatic API.
 The database uses three Postgres extensions:
 
 - **PostGIS** for delivery zones (which store serves a location)
@@ -15,7 +15,7 @@ This takes about 15 minutes. You don't need Docker.
 
 1. Go to <https://supabase.com> and sign up (free tier is enough).
 2. Click **New project**.
-   - **Name:** `tezly`
+   - **Name:** `grocy`
    - **Database password:** generate one and save it in a password manager (you won't need it for the app, only for direct DB access).
    - **Region:** pick the one closest to you (e.g. *Mumbai (ap-south-1)*).
 3. Wait ~2 minutes until the project shows **Healthy**.
@@ -107,7 +107,7 @@ The app logs users in with a 6-digit code sent by email.
 2. **Authentication → Emails → Templates**: by default Supabase emails a *link*, but the app needs the *code*.
    Edit **both** the **Magic Link** and the **Confirm signup** templates and add the code, for example:
    ```html
-   <h2>Your Tezly login code</h2>
+   <h2>Your FRESIQ login code</h2>
    <p>Enter this code in the app: <strong>{{ .Token }}</strong></p>
    ```
 3. (Optional, recommended) **Authentication → Emails → SMTP Settings**: Supabase's built-in email

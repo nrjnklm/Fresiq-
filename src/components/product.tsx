@@ -1,15 +1,17 @@
 "use client";
 import Link from "next/link";
 import type { ProductCard as Card } from "@/lib/types";
-import { rupees, useCart } from "./providers";
+import { useCart } from "./providers";
+import { ProductImage } from "./product-image";
 
 export function AddButton({ card, size = "md" }: { card: Card; size?: "md" | "lg" }) {
   const { qtyOf, setQty } = useCart();
   const qty = qtyOf(card.variantId);
   const limit = Math.min(card.stock, card.maxPerOrder);
-  const base = size === "lg" ? "h-11 min-w-28 text-base" : "h-9 min-w-20 text-sm";
+  const base = size === "lg" ? "h-10 min-w-24 text-sm" : "h-9 min-w-20 text-xs";
 
-  if (card.stock <= 0) return <span className={`${base} inline-flex items-center justify-center rounded-lg bg-zinc-100 px-2 text-xs font-medium text-zinc-500`}>Out of stock</span>;
+  if (card.stock <= 0)
+    return <span className={`${base} inline-flex items-center justify-center rounded-md bg-surface-soft px-2 text-[10px] font-medium text-text-muted`}>Out of stock</span>;
   if (qty === 0)
     return (
       <button
@@ -17,20 +19,34 @@ export function AddButton({ card, size = "md" }: { card: Card; size?: "md" | "lg
           e.preventDefault();
           setQty(card, 1);
         }}
-        className={`${base} rounded-lg border border-brand bg-brand-50 px-3 font-semibold text-brand-700 transition hover:bg-brand hover:text-white`}
+        className="product-tile-add"
       >
-        ADD
+        Add
       </button>
     );
   return (
-    <div className={`${base} inline-flex items-center justify-between rounded-lg bg-brand px-1 font-semibold text-white`} onClick={(e) => e.preventDefault()}>
-      <button aria-label="Remove one" className="h-full px-2 text-lg leading-none" onClick={() => setQty(card, qty - 1)}>
+    <div className={`${base} inline-flex items-center justify-between rounded-md bg-ink px-1 font-medium text-surface`} onClick={(e) => e.preventDefault()}>
+      <button aria-label="Remove one" className="product-qty-btn h-full px-2 text-lg leading-none" onClick={() => setQty(card, qty - 1)}>
         −
       </button>
       <span aria-live="polite">{qty}</span>
-      <button aria-label="Add one" className="h-full px-2 text-lg leading-none disabled:opacity-40" disabled={qty >= limit} onClick={() => setQty(card, qty + 1)}>
+      <button aria-label="Add one" className="product-qty-btn h-full px-2 text-lg leading-none disabled:opacity-40" disabled={qty >= limit} onClick={() => setQty(card, qty + 1)}>
         +
       </button>
+    </div>
+  );
+}
+
+function ProductVisual({ card }: { card: Card }) {
+  const alt = card.name;
+  return (
+    <div className="product-tile-image">
+      <ProductImage
+        card={card}
+        className="w-full h-full object-cover"
+        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+        alt={alt}
+      />
     </div>
   );
 }
@@ -38,16 +54,18 @@ export function AddButton({ card, size = "md" }: { card: Card; size?: "md" | "lg
 export function ProductTile({ card }: { card: Card }) {
   const off = card.mrp > card.price ? Math.round(((card.mrp - card.price) / card.mrp) * 100) : 0;
   return (
-    <Link href={`/p/${card.productId}`} className="group relative flex flex-col rounded-xl border border-zinc-200 bg-white p-3 transition hover:shadow-md">
-      {off > 0 && <span className="absolute left-2 top-2 rounded-md bg-accent px-1.5 py-0.5 text-[10px] font-bold text-white">{off}% OFF</span>}
-      <div className={`mb-2 flex aspect-square items-center justify-center rounded-lg bg-zinc-50 text-5xl ${card.stock <= 0 ? "opacity-40 grayscale" : ""}`}>{card.emoji}</div>
-      <p className="text-[11px] text-zinc-500">{card.brand}</p>
-      <p className="line-clamp-2 min-h-10 text-sm font-medium leading-5 text-zinc-900">{card.name}</p>
-      <p className="mb-2 text-xs text-zinc-500">{card.unit}</p>
-      <div className="mt-auto flex items-end justify-between gap-2">
+    <Link href={`/p/${card.productId}`} className="product-tile group">
+      {off > 0 && <span className="product-tile-discount">{off}% off</span>}
+      <ProductVisual card={card} />
+      <div className="product-tile-meta">
+        <p className="product-tile-brand">{card.brand}</p>
+        <p className="product-tile-name line-clamp-2">{card.name}</p>
+        <p className="product-tile-unit">{card.unit}</p>
+      </div>
+      <div className="product-tile-price-row">
         <div>
-          <p className="text-sm font-semibold">{rupees(card.price)}</p>
-          {off > 0 && <p className="text-xs text-zinc-400 line-through">{rupees(card.mrp)}</p>}
+          <p className="product-tile-price">{`₹${card.price}`}</p>
+          {off > 0 && <p className="product-tile-mrp">{`₹${card.mrp}`}</p>}
         </div>
         <AddButton card={card} />
       </div>
@@ -56,9 +74,9 @@ export function ProductTile({ card }: { card: Card }) {
 }
 
 export function ProductGrid({ products }: { products: Card[] }) {
-  if (products.length === 0) return <p className="py-10 text-center text-zinc-500">No products here yet.</p>;
+  if (products.length === 0) return <p className="py-16 text-center text-text-muted">No products here yet.</p>;
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
       {products.map((p) => (
         <ProductTile key={p.variantId} card={p} />
       ))}
@@ -68,9 +86,9 @@ export function ProductGrid({ products }: { products: Card[] }) {
 
 export function ProductRail({ products }: { products: Card[] }) {
   return (
-    <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2">
+    <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-2 scrollbar-hide">
       {products.map((p) => (
-        <div key={p.variantId} className="w-40 shrink-0 snap-start sm:w-44">
+        <div key={p.variantId} className="w-48 shrink-0 snap-start sm:w-52">
           <ProductTile card={p} />
         </div>
       ))}

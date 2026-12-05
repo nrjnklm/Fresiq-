@@ -1,25 +1,1055 @@
 @import "tailwindcss";
 
-/* Tezly brand: teal-green primary, orange accent. */
+/* FRESIQ — Premium brand system. Warm ivory editorial palette, deep forest green accent. */
 @theme {
-  --color-brand: #0f9d76;
-  --color-brand-50: #ecfdf7;
-  --color-brand-100: #d1fae9;
-  --color-brand-700: #0b6e53;
-  --color-accent: #f97316;
+  /* Brand — deep forest green #183B2B, soft sage #DDE6D8, muted gold #B89B62 */
+  --color-brand: #183b2b;
+  --color-brand-50: #dde6d8;
+  --color-brand-100: #dde6d8;
+  --color-brand-700: #2c5a44;
+  --color-accent: #b89b62;
+
+  /* Backgrounds */
+  --color-bg-warm: #f8f6ef;
+  --color-neutral: #f3f4f6;
+
+  /* Editorial palette — luxury retail. Warm ivory #F8F6EF surfaces, charcoal #20241F ink. */
+  --color-ink: #20241f;
+  --color-ink-soft: #4a4f47;
+  --color-surface: #f8f6ef;
+  --color-surface-soft: #efebe0;
+  --color-text: #20241f;
+  --color-text-muted: #6b6f66;
+  --color-border: #e3ded2;
+  --color-border-soft: #efeae0;
+
+  /* Dark mode palette — rich charcoal #20241F / deep forest (never pure black) */
+  --color-dark-bg: #20241f;
+  --color-dark-surface: #262b24;
+  --color-dark-surface-soft: #2e332b;
+  --color-dark-text: #f8f6ef;
+  --color-dark-text-muted: #a8ac9e;
+  --color-dark-border: #363b32;
+  --color-dark-border-soft: #454a3e;
+  --color-brand-dark: #c9a96a;
+
+  /* Typography */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: var(--font-serif);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
 }
 
 html {
   color-scheme: light;
 }
 
-body {
-  background: #f7f7f8;
-  color: #18181b;
+html.dark {
+  color-scheme: dark;
 }
 
-/* Thin scrollbars for horizontal rails. */
-.overflow-x-auto {
-  scrollbar-width: thin;
+body {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv01", "cv02", "onum", "liga";
+}
+
+html.dark body {
+  background: var(--color-dark-bg);
+  color: var(--color-dark-text);
+}
+
+/* ——— Typographic scale ——— */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.12;
+}
+
+@utility subhead {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ——— Layout primitives ——— */
+.container-premium {
+  @apply mx-auto px-4 max-w-7xl;
+}
+
+.section-premium {
+  @apply py-16 lg:py-24;
+}
+
+.grid-premium {
+  @apply grid gap-6 lg:gap-8;
+}
+
+/* ——— Links ——— */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+/* ——— Buttons ——— */
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-md bg-brand px-5 py-2.5 text-white font-semibold text-sm transition-colors hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center rounded-md border border-ink px-5 py-2.5 text-ink font-semibold text-sm transition-colors hover:bg-ink hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center rounded-md px-5 py-2.5 text-text-muted font-semibold text-sm transition-colors hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-border focus-visible:ring-offset-2;
+}
+
+html.dark .btn-secondary {
+  @apply border-dark-text hover:bg-dark-text hover:text-dark-bg;
+}
+
+html.dark .btn-ghost {
+  @apply hover:bg-dark-surface-soft;
+}
+
+/* ——— Badges ——— */
+.badge {
+  @apply inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium;
+}
+
+.badge-brand {
+  @apply bg-brand-50 text-brand-700 border border-brand-100;
+}
+
+html.dark .badge-brand {
+  @apply bg-brand-dark/10 text-brand-dark border border-brand-dark/30;
+}
+
+/* ——— Dividers ——— */
+.divider {
+  @apply relative flex items-center justify-center my-8;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  @apply flex-1 h-[1px] bg-border;
+}
+
+.divider::before {
+  @apply mr-3;
+}
+
+.divider::after {
+  @apply ml-3;
+}
+
+.divider span {
+  @apply text-text-muted text-xs font-semibold uppercase tracking-widest px-2;
+}
+
+/* ——— Product visual ——— */
+.product-visual {
+  @apply relative aspect-square flex items-center justify-center overflow-hidden bg-surface-soft;
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--color-text-muted);
+}
+
+.product-visual-inner {
+  @apply relative z-10 text-5xl;
+}
+
+html.dark .product-visual {
+  @apply bg-dark-surface-soft;
+}
+
+/* ——— Card base ——— */
+.card {
+  @apply rounded-lg border border-border bg-surface p-5 transition-all hover:shadow-sm;
+  border-radius: var(--radius-md);
+}
+
+html.dark .card {
+  @apply border-dark-border bg-dark-surface;
+}
+
+/* ——— Product tile ——— */
+.product-tile {
+  @apply relative flex flex-col rounded-xl border border-border bg-surface overflow-hidden transition-all duration-300;
+}
+
+html.dark .product-tile {
+  @apply border-dark-border bg-dark-surface;
+}
+
+.product-tile:hover {
+  @apply shadow-xl border-brand/40;
+}
+
+.product-tile-image {
+  @apply relative aspect-square overflow-hidden bg-surface-soft;
+}
+
+html.dark .product-tile-image {
+  @apply bg-dark-surface-soft;
+}
+
+.product-tile-image img {
+  @apply w-full h-full object-cover object-center transition-transform duration-700;
+}
+
+.product-tile.group:hover .product-tile-image img {
+  transform: scale(1.05);
+}
+
+.product-tile-discount {
+  @apply absolute left-4 top-4 z-10 rounded-md bg-ink px-2.5 py-0.5 text-[10px] font-bold text-surface tracking-tight uppercase;
+}
+
+html.dark .product-tile-discount {
+  @apply bg-dark-text;
+}
+
+.product-tile-meta {
+  @apply mt-4 flex flex-col gap-1 px-4;
+}
+
+.product-tile-brand {
+  @apply text-[10px] font-bold text-brand-700 uppercase tracking-widest leading-none;
+}
+
+html.dark .product-tile-brand {
+  @apply text-brand-dark;
+}
+
+.product-tile-name {
+  @apply text-sm font-semibold text-ink leading-tight line-clamp-2 min-h-[4.2rem];
+}
+
+html.dark .product-tile-name {
+  @apply text-dark-text;
+}
+
+.product-tile-unit {
+  @apply text-[10px] text-text-muted;
+}
+
+.product-tile-price-row {
+  @apply mt-auto flex items-baseline justify-between gap-3 px-4 pb-4 pt-4;
+}
+
+.product-tile-price {
+  @apply text-base font-bold text-ink;
+}
+
+html.dark .product-tile-price {
+  @apply text-dark-text;
+}
+
+.product-tile-mrp {
+  @apply text-[10px] font-medium text-text-muted line-through;
+}
+
+.product-tile-add {
+  @apply h-9 min-w-20 rounded-md border border-ink bg-transparent px-3 text-[10px] font-bold text-ink tracking-tight uppercase transition-colors hover:bg-ink hover:text-surface active:scale-95;
+}
+
+html.dark .product-tile-add {
+  @apply border-dark-border bg-transparent text-dark-text hover:bg-dark-surface-soft hover:text-dark-text active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark focus-visible:ring-offset-2;
+}
+
+/* ——— Quantity control buttons ——— */
+.product-qty-btn {
+  @apply h-full px-2 text-lg leading-none text-surface transition-colors hover:bg-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2;
+}
+
+html.dark .product-qty-btn {
+  @apply hover:bg-brand-dark/20 focus-visible:ring-brand-dark;
+}
+
+/* ——— Product card (checkout/cart) ——— */
+.product-card-image {
+  @apply h-10 w-10 flex-shrink-0 rounded-lg bg-surface-soft overflow-hidden;
+}
+
+html.dark .product-card-image {
+  @apply bg-dark-surface-soft;
+}
+
+.product-card-image img {
+  @apply w-full h-full object-cover;
+}
+
+/* ——— Scrollbar ——— */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4c4bd;
+  border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+}
+
+/* ——— Focus styles ——— */
+*:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ——— Utilities ——— */
+.text-ink {
+  color: var(--color-ink);
+}
+
+.bg-ink {
+  background-color: var(--color-ink);
+}
+
+.border-ink {
+  border-color: var(--color-ink);
+}
+
+.text-surface {
+  color: var(--color-surface);
+}
+
+.bg-surface {
+  background-color: var(--color-surface);
+}
+
+html.dark .text-ink {
+  color: var(--color-dark-text);
+}
+
+html.dark .bg-ink {
+  background-color: var(--color-dark-text);
+}
+
+html.dark .border-ink {
+  border-color: var(--color-dark-text);
+}
+
+/* ——— Overlays / image fallbacks ——— */
+.image-fallback {
+  @apply flex items-center justify-center bg-surface-soft;
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--color-text-muted);
+  font-size: 1.5rem;
+}
+
+html.dark .image-fallback {
+  @apply bg-dark-surface-soft;
+}
+
+/* ——— Input fields ——— */
+.input-field {
+  @apply h-11 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none transition-colors focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand;
+}
+
+html.dark .input-field {
+  @apply border-dark-border bg-dark-surface text-dark-text focus:border-brand-dark focus-visible:ring-brand-dark;
+}
+
+.input-field::placeholder {
+  color: var(--color-text-muted);
+}
+
+html.dark .input-field::placeholder {
+  color: var(--color-dark-text-muted);
+}
+
+/* ——— Empty state ——— */
+.empty-state {
+  @apply flex flex-col items-center gap-4 py-20 text-center;
+}
+
+.empty-state-icon {
+  @apply flex h-16 w-16 items-center justify-center rounded-full bg-surface-soft;
+}
+
+html.dark .empty-state-icon {
+  @apply bg-dark-surface-soft;
+}
+
+/* ——— Section headers ——— */
+.section-header {
+  @apply flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-8;
+}
+
+.section-title {
+  @apply mb-1 headline text-xl lg:text-2xl text-ink;
+}
+
+html.dark .section-title {
+  @apply text-dark-text;
+}
+
+.section-subtitle {
+  @apply text-[10px] font-bold text-text-muted uppercase tracking-widest;
+}
+
+/* ——— Sheet ——— */
+.sheet-header {
+  @apply flex items-center gap-3 border-b border-border bg-surface px-5 py-4;
+}
+
+html.dark .sheet-header {
+  @apply border-dark-border bg-dark-surface;
+}
+
+.sheet-title {
+  @apply text-lg font-bold text-ink;
+}
+
+html.dark .sheet-title {
+  @apply text-dark-text;
+}
+
+.sheet-body {
+  @apply flex-1 overflow-y-auto;
+}
+
+.sheet-footer {
+  @apply border-t border-border bg-surface p-5;
+}
+
+html.dark .sheet-footer {
+  @apply border-dark-border bg-dark-surface;
+}
+
+/* ——— Theme toggle ——— */
+.theme-toggle {
+  @apply rounded-md border border-border px-3 py-1.5 text-xs font-medium text-text-muted hover:bg-surface-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand;
+}
+
+html.dark .theme-toggle {
+  @apply border-dark-border bg-dark-surface text-dark-text hover:bg-dark-surface-soft focus-visible:ring-brand-dark;
+}
+
+/* ——— Header ——— */
+.header-bar {
+  @apply sticky top-0 z-30 border-b border-border bg-surface/80 backdrop-blur-lg;
+}
+
+html.dark .header-bar {
+  @apply border-dark-border bg-dark-surface/80;
+}
+
+.header-inner {
+  @apply mx-auto flex max-w-7xl items-center gap-4 px-4 py-3;
+}
+
+.header-delivery {
+  @apply hidden shrink-0 flex-col items-start text-left sm:flex sm:w-56;
+}
+
+.header-delivery-title {
+  @apply text-sm font-medium text-ink;
+}
+
+html.dark .header-delivery-title {
+  @apply text-dark-text;
+}
+
+.header-delivery-label {
+  @apply w-full truncate text-xs text-text-muted;
+}
+
+html.dark .header-delivery-label {
+  @apply text-dark-text-muted;
+}
+
+.header-account-link {
+  @apply hidden text-sm font-medium text-text-muted md:block hover:text-ink transition-colors;
+}
+
+html.dark .header-account-link {
+  @apply hover:text-dark-text;
+}
+
+.header-cart {
+  @apply flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors;
+}
+
+html.dark .header-cart {
+  @apply border-dark-border bg-dark-surface-soft text-dark-text;
+}
+
+.header-cart.itemized {
+  @apply bg-ink text-surface;
+}
+
+html.dark .header-cart.itemized {
+  @apply bg-dark-text text-dark-bg;
+}
+
+.header-mobile-location {
+  @apply block w-full truncate border-t border-border px-4 py-1.5 text-left text-xs sm:hidden;
+}
+
+html.dark .header-mobile-location {
+  @apply border-dark-border;
+}
+
+/* ——— Hero banner ——— */
+.hero-section {
+  @apply relative rounded-3xl border border-border bg-surface overflow-hidden;
+}
+
+html.dark .hero-section {
+  @apply border-dark-border bg-dark-surface;
+}
+
+.hero-image {
+  @apply w-full h-[520px] object-cover transition-transform duration-700;
+}
+
+.hero-image-fallback {
+  @apply flex items-center justify-center;
+  background: linear-gradient(135deg, #1b5e20, #2e7d32 55%, #66bb6a);
+}
+
+.hero-section:hover .hero-image {
+  transform: scale(1.05);
+}
+
+.hero-overlay {
+  @apply absolute inset-0 transition-colors duration-500;
+  background: linear-gradient(90deg, rgba(12, 10, 6, 0.86) 0%, rgba(12, 10, 6, 0.6) 45%, rgba(12, 10, 6, 0.3) 100%);
+}
+
+.hero-section:hover .hero-overlay {
+  background: linear-gradient(90deg, rgba(12, 10, 6, 0.82) 0%, rgba(12, 10, 6, 0.54) 45%, rgba(12, 10, 6, 0.24) 100%);
+}
+
+.hero-content {
+  @apply relative z-10 flex flex-col lg:flex-row items-start lg:items-end gap-6 p-8 lg:p-12;
+}
+
+.hero-eyebrow {
+  @apply eyebrow mb-3;
+  color: #f3e6c4;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .hero-eyebrow {
+  color: #f3e6c4;
+}
+
+.hero-title {
+  @apply display text-[3rem] lg:text-[5rem] leading-tight mb-4;
+  color: #fdf7ee;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .hero-title {
+  color: #fdf7ee;
+}
+
+.hero-subtitle {
+  @apply subhead text-lg lg:text-xl max-w-lg mb-6;
+  color: rgba(253, 247, 238, 0.92);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .hero-subtitle {
+  color: rgba(253, 247, 238, 0.92);
+}
+
+/* ——— Category grid ——— */
+.category-item {
+  @apply relative rounded-xl border border-border bg-surface overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-brand/40;
+}
+
+html.dark .category-item {
+  @apply border-dark-border bg-dark-surface;
+}
+
+.category-image {
+  @apply w-full h-full object-cover object-center transition-transform duration-700;
+}
+
+.category-item:hover .category-image {
+  transform: scale(1.05);
+}
+
+.category-gradient {
+  @apply absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent;
+}
+
+.category-label {
+  @apply absolute bottom-0 left-0 right-0 px-4 pb-4 text-[10px] font-bold text-surface uppercase tracking-widest shadow-sm;
+}
+
+/* ——— Product rail / grid blocks ——— */
+.product-block-header {
+  @apply flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6;
+}
+
+.product-block-title {
+  @apply headline text-xl lg:text-2xl text-ink;
+}
+
+html.dark .product-block-title {
+  @apply text-dark-text;
+}
+
+/* ——— Ai promo ——— */
+.ai-promo {
+  @apply flex flex-col gap-4 rounded-3xl border border-border bg-surface p-6 lg:flex-row lg:items-center lg:justify-between lg:p-8;
+}
+
+html.dark .ai-promo {
+  @apply border-dark-border bg-dark-surface;
+}
+
+/* ——— Notice ——— */
+.notice {
+  @apply rounded-lg border p-4 text-sm;
+}
+
+.notice-warning {
+  @apply border-amber-200 bg-amber-50 text-amber-900;
+}
+
+.notice-info {
+  @apply border-blue-200 bg-blue-50 text-blue-900;
+}
+
+/* ——— Location gate ——— */
+.location-gate {
+  @apply mx-auto flex max-w-md flex-col items-center gap-4 py-20 text-center;
+}
+
+.location-gate-icon {
+  @apply flex h-12 w-12 items-center justify-center rounded-full bg-brand-50;
+}
+
+html.dark .location-gate-icon {
+  @apply bg-brand-dark/20;
+}
+
+.location-gate-title {
+  @apply headline text-2xl lg:text-3xl text-ink;
+}
+
+html.dark .location-gate-title {
+  @apply text-dark-text;
+}
+
+.location-gate-message {
+  @apply text-sm text-text-muted;
+}
+
+html.dark .location-gate-message {
+  @apply text-dark-text-muted;
+}
+
+/* ——— Location picker ——— */
+.location-picker-header {
+  @apply space-y-5 p-4;
+}
+
+.location-picker-eyebrow {
+  @apply eyebrow text-text-muted;
+}
+
+html.dark .location-picker-eyebrow {
+  @apply text-dark-text-muted;
+}
+
+.location-picker-area-button {
+  @apply w-full flex items-center justify-between rounded-md border p-3 transition-colors;
+}
+
+html.dark .location-picker-area-button {
+  @apply border-dark-border bg-dark-surface text-dark-text hover:bg-dark-surface-soft;
+}
+
+.location-picker-area-name {
+  @apply font-medium text-ink;
+}
+
+html.dark .location-picker-area-name {
+  @apply text-dark-text;
+}
+
+.location-picker-area-line {
+  @apply text-xs text-text-muted;
+}
+
+html.dark .location-picker-area-line {
+  @apply text-dark-text-muted;
+}
+
+.location-picker-preset-button {
+  @apply rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-soft disabled:opacity-50;
+}
+
+html.dark .location-picker-preset-button {
+  @apply border-dark-border bg-dark-surface text-dark-text hover:bg-dark-surface-soft;
+}
+
+/* ——— Cart drawer ——— */
+.cart-drawer-content {
+  @apply space-y-5 p-4;
+}
+
+.cart-drawer-section {
+  @apply rounded-md border border-border bg-surface p-5;
+}
+
+html.dark .cart-drawer-section {
+  @apply border-dark-border bg-dark-surface;
+}
+
+.cart-drawer-section-amber {
+  @apply rounded-md border border-amber-100 bg-amber-50 p-5;
+}
+
+.cart-drawer-title {
+  @apply font-medium text-ink;
+}
+
+html.dark .cart-drawer-title {
+  @apply text-dark-text;
+}
+
+.cart-drawer-muted {
+  @apply text-text-muted;
+}
+
+html.dark .cart-drawer-muted {
+  @apply text-dark-text-muted;
+}
+
+.cart-drawer-item {
+  @apply flex items-center gap-4 py-3;
+}
+
+.cart-drawer-item-image {
+  @apply h-10 w-10 flex-shrink-0 rounded-lg bg-surface-soft overflow-hidden;
+}
+
+html.dark .cart-drawer-item-image {
+  @apply bg-dark-surface-soft;
+}
+
+.cart-drawer-item-name {
+  @apply truncate text-sm font-medium text-ink;
+}
+
+html.dark .cart-drawer-item-name {
+  @apply text-dark-text;
+}
+
+.cart-drawer-item-unit {
+  @apply text-xs text-text-muted;
+}
+
+html.dark .cart-drawer-item-unit {
+  @apply text-dark-text-muted;
+}
+
+.cart-drawer-item-price {
+  @apply text-sm font-semibold text-ink;
+}
+
+html.dark .cart-drawer-item-price {
+  @apply text-dark-text;
+}
+
+.cart-drawer-bill-row {
+  @apply flex justify-between py-1.5;
+}
+
+.cart-drawer-bill-label {
+  @apply text-text-muted;
+}
+
+html.dark .cart-drawer-bill-label {
+  @apply text-dark-text-muted;
+}
+
+.cart-drawer-total {
+  @apply mt-3 flex justify-between border-t border-border pt-2 text-base font-bold text-ink;
+}
+
+html.dark .cart-drawer-total {
+  @apply text-dark-text;
+}
+
+.cart-drawer-savings {
+  @apply mt-3 rounded-md border border-brand-100 bg-brand-50 px-3 py-2 text-center text-[10px] font-medium text-brand-700;
+}
+
+html.dark .cart-drawer-savings {
+  @apply border-brand-dark/30 bg-brand-dark/10 text-brand-dark;
+}
+
+.cart-drawer-stepper {
+  @apply flex h-8 items-center rounded-md bg-ink px-1 font-medium text-surface;
+}
+
+html.dark .cart-drawer-stepper {
+  @apply bg-dark-text text-dark-bg;
+}
+
+.cart-drawer-empty {
+  @apply flex flex-col items-center gap-4 py-16 text-center;
+}
+
+.cart-drawer-empty-icon {
+  @apply flex h-16 w-16 items-center justify-center rounded-full bg-surface-soft;
+}
+
+html.dark .cart-drawer-empty-icon {
+  @apply bg-dark-surface-soft;
+}
+
+/* ——— Checkout / account / orders ——— */
+.page-container {
+  @apply space-y-16 lg:space-y-24;
+}
+
+.breadcrumbs {
+  @apply mb-2 flex gap-1 text-[10px] font-medium text-text-muted uppercase tracking-widest;
+}
+
+.breadcrumbs-link {
+  @apply hover:underline transition-colors;
+}
+
+.breadcrumbs-current {
+  @apply text-ink;
+}
+
+html.dark .breadcrumbs-current {
+  @apply text-dark-text;
+}
+
+.page-header-section {
+  @apply flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6;
+}
+
+.page-title {
+  @apply headline text-2xl lg:text-3xl text-ink;
+}
+
+html.dark .page-title {
+  @apply text-dark-text;
+}
+
+.page-eyebrow {
+  @apply eyebrow text-text-muted;
+}
+
+html.dark .page-eyebrow {
+  @apply text-dark-text-muted;
+}
+
+/* ——— Login page ——— */
+.login-container {
+  @apply mx-auto max-w-sm py-16;
+}
+
+.login-logo {
+  @apply mb-8 flex items-center gap-2;
+}
+
+.login-heading {
+  @apply mb-1 headline text-2xl lg:text-3xl text-ink;
+}
+
+html.dark .login-heading {
+  @apply text-dark-text;
+}
+
+.login-subtext {
+  @apply mb-6 text-sm text-text-muted;
+}
+
+html.dark .login-subtext {
+  @apply text-dark-text-muted;
+}
+
+.login-form {
+  @apply space-y-3;
+}
+
+.login-button {
+  @apply h-11 w-full rounded-md bg-ink font-medium text-sm text-surface transition-colors hover:bg-brand disabled:opacity-50;
+}
+
+html.dark .login-button {
+  @apply bg-dark-text hover:bg-brand-dark text-dark-bg;
+}
+
+.login-error {
+  @apply mt-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900;
+}
+
+html.dark .login-error {
+  @apply border-red-900/30 bg-red-900/10 text-red-400;
+}
+
+/* ——— Product detail page ——— */
+.product-detail-image-wrapper {
+  @apply relative aspect-square rounded-xl border border-border bg-surface-soft overflow-hidden;
+}
+
+html.dark .product-detail-image-wrapper {
+  @apply border-dark-border bg-dark-surface-soft;
+}
+
+.product-detail-image {
+  @apply w-full h-full object-cover;
+}
+
+.product-detail-variant-button {
+  @apply h-8 w-8 rounded-md border border-border bg-surface flex items-center justify-center text-[9px] font-medium text-ink hover:border-brand transition-colors;
+}
+
+html.dark .product-detail-variant-button {
+  @apply border-dark-border bg-dark-surface text-dark-text hover:border-brand-dark;
+}
+
+.product-detail-variant-group {
+  @apply flex items-center justify-between rounded-lg border border-border bg-surface p-4 hover:border-brand/30 transition-colors;
+}
+
+html.dark .product-detail-variant-group {
+  @apply border-dark-border bg-dark-surface;
+}
+
+.product-detail-variant-unit {
+  @apply font-medium text-ink;
+}
+
+html.dark .product-detail-variant-unit {
+  @apply text-dark-text;
+}
+
+.product-detail-variant-price {
+  @apply font-semibold;
+}
+
+html.dark .product-detail-variant-price {
+  @apply text-dark-text;
+}
+
+.product-detail-variant-mrp {
+  @apply ml-2 text-[10px] font-medium text-text-muted line-through;
+}
+
+html.dark .product-detail-variant-mrp {
+  @apply text-dark-text-muted;
+}
+
+.product-detail-variant-discount {
+  @apply ml-1 text-[10px] font-medium text-brand-700;
+}
+
+html.dark .product-detail-variant-discount {
+  @apply text-brand-dark;
+}
+
+.product-detail-section-title {
+  @apply text-sm font-semibold text-ink uppercase tracking-widest;
+}
+
+html.dark .product-detail-section-title {
+  @apply text-dark-text;
+}
+
+.product-detail-description {
+  @apply text-sm text-text-muted leading-relaxed;
+}
+
+html.dark .product-detail-description {
+  @apply text-dark-text-muted;
+}
+
+.product-detail-dl {
+  @apply grid grid-cols-2 gap-3 pt-2 border-t border-border;
+}
+
+html.dark .product-detail-dl {
+  @apply border-dark-border;
+}
+
+.product-detail-dt {
+  @apply text-[10px] font-medium text-text-muted uppercase tracking-widest;
+}
+
+html.dark .product-detail-dt {
+  @apply text-dark-text-muted;
+}
+
+.product-detail-dd {
+  @apply text-sm text-ink;
+}
+
+html.dark .product-detail-dd {
+  @apply text-dark-text;
+}
+
+.product-detail-rail-title {
+  @apply headline text-xl lg:text-2xl text-ink;
+}
+
+html.dark .product-detail-rail-title {
+  @apply text-dark-text;
+}
+
+/* ——— Similar products rail ——— */
+.similar-products-section {
+  @apply mb-6;
+}
+
+/* ——— Empty state text ——— */
+.empty-text {
+  @apply text-sm text-text-muted;
+}
+
+html.dark .empty-text {
+  @apply text-dark-text-muted;
 }

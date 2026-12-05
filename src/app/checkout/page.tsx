@@ -41,18 +41,18 @@ export default function CheckoutPage() {
   if (!userEmail)
     return (
       <Centered>
-        <p>Please log in to place your order.</p>
-        <Link href="/login?next=/checkout" className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
-          Log in
+        <p className="text-sm font-medium text-ink mb-1">Please sign in to place your order.</p>
+        <Link href="/login?next=/checkout" className="btn-primary">
+          Sign in
         </Link>
       </Centered>
     );
   if (cart.items.length === 0 && !session)
     return (
       <Centered>
-        <p>Your cart is empty.</p>
-        <Link href="/" className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
-          Shop now
+        <p className="text-sm font-medium text-ink mb-1">Your cart is empty.</p>
+        <Link href="/" className="btn-primary">
+          Start shopping
         </Link>
       </Centered>
     );
@@ -101,26 +101,27 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-[1fr_340px]">
-      <div className="space-y-4">
+    <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[1fr_360px]">
+      <div className="space-y-5">
         {step === "address" ? (
-          <section className="rounded-2xl bg-white p-5">
-            <h1 className="mb-4 text-xl font-bold">Select delivery address</h1>
+          <section className="rounded-md border border-border bg-surface p-6">
+            <p className="eyebrow mb-2 text-text-muted">Delivery</p>
+            <h1 className="headline text-2xl lg:text-3xl text-ink">Select delivery address</h1>
             {addresses === null ? (
-              <p className="text-zinc-500">Loading…</p>
+              <p className="text-text-muted">Loading…</p>
             ) : (
-              <ul className="space-y-2">
+              <ul className="space-y-3">
                 {addresses.map((a) => (
                   <li key={a.id}>
-                    <label className={`flex cursor-pointer gap-3 rounded-xl border p-3 ${addressId === a.id ? "border-brand bg-brand-50" : "border-zinc-200"}`}>
-                      <input type="radio" name="addr" className="mt-1 accent-brand" checked={addressId === a.id} onChange={() => setAddressId(a.id)} />
-                      <span>
-                        <b>{a.label}</b>
-                        <span className="block text-sm text-zinc-600">
+                    <label className={`flex cursor-pointer gap-4 rounded-md border p-4 ${addressId === a.id ? "border-ink bg-brand-50" : "border-border bg-surface"}`}>
+                      <input type="radio" name="addr" className="mt-0.5 accent-brand" checked={addressId === a.id} onChange={() => setAddressId(a.id)} />
+                      <div className="flex-1">
+                        <p className="font-medium text-ink">{a.label}</p>
+                        <p className="text-xs text-text-muted">
                           {a.line1}
                           {a.area ? `, ${a.area}` : ""}
-                        </span>
-                      </span>
+                        </p>
+                      </div>
                     </label>
                   </li>
                 ))}
@@ -133,12 +134,10 @@ export default function CheckoutPage() {
               }}
             />
             {changed && (
-              <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm">
-                <p className="font-semibold">The store for this address has different stock.</p>
-                <p className="mb-2">
-                  {changed.bill.lines.length} item(s) are available there, total {rupees(changed.bill.grandTotal)}.
-                </p>
-                <button onClick={acceptChanges} className="rounded-lg bg-amber-500 px-3 py-1.5 font-semibold text-white">
+              <div className="mt-4 rounded-md border border-amber-100 bg-amber-50 p-4 text-sm">
+                <p className="font-medium text-amber-900">The store for this address has different stock.</p>
+                <p className="mb-2">{changed.bill.lines.length} item(s) are available there, total {rupees(changed.bill.grandTotal)}.</p>
+                <button onClick={acceptChanges} className="rounded-md border border-amber-300 bg-amber-100 px-3 py-1.5 text-[10px] font-semibold text-amber-900">
                   Accept updated cart
                 </button>
               </div>
@@ -146,73 +145,70 @@ export default function CheckoutPage() {
             <button
               disabled={!addressId || busy}
               onClick={() => addressId && openSession(addressId)}
-              className="mt-4 h-12 w-full rounded-lg bg-brand font-semibold text-white disabled:opacity-50"
+              className="mt-5 h-11 w-full rounded-md bg-ink font-medium text-sm text-surface transition-colors hover:bg-brand disabled:opacity-50"
             >
               {busy ? "Checking your cart…" : "Continue to payment"}
             </button>
           </section>
         ) : (
-          <section className="rounded-2xl bg-white p-5">
-            <button onClick={() => setStep("address")} className="mb-2 text-sm text-zinc-500">
+          <section className="rounded-md border border-border bg-surface p-6">
+            <button onClick={() => setStep("address")} className="mb-2 inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:underline">
               ← Change address
             </button>
-            <h1 className="mb-4 text-xl font-bold">Select payment method</h1>
-            <div className="space-y-2">
+            <p className="eyebrow mb-2 text-text-muted">Payment</p>
+            <h1 className="headline text-2xl lg:text-3xl text-ink">Select payment method</h1>
+            <div className="space-y-3">
               {METHODS.map((m) => (
-                <label key={m} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 ${method === m ? "border-brand bg-brand-50" : "border-zinc-200"}`}>
+                <label key={m} className={`flex cursor-pointer items-center gap-3 rounded-md border p-4 ${method === m ? "border-ink bg-brand-50" : "border-border bg-surface"}`}>
                   <input type="radio" name="pm" className="accent-brand" checked={method === m} onChange={() => setMethod(m)} />
-                  <span className="font-medium">{m === "Cash" ? "Cash on delivery" : m}</span>
+                  <span className="font-medium text-ink">{m === "Cash" ? "Cash on delivery" : m}</span>
                 </label>
               ))}
             </div>
-            <p className="mt-3 text-xs text-zinc-500">This is a demo: no real payment is taken.</p>
-            <button disabled={!method || busy} onClick={() => pay("success")} className="mt-4 h-12 w-full rounded-lg bg-brand font-semibold text-white disabled:opacity-50">
+            <p className="mt-3 text-[10px] text-text-muted">This is a demo: no real payment is taken.</p>
+            <button disabled={!method || busy} onClick={() => pay("success")} className="mt-5 h-11 w-full rounded-md bg-ink font-medium text-sm text-surface transition-colors hover:bg-brand disabled:opacity-50">
               {busy ? "Processing…" : `Pay ${rupees(session?.amount ?? 0)}`}
             </button>
-            <button disabled={!method || busy} onClick={() => pay("fail")} className="mt-2 w-full text-xs text-zinc-500 underline disabled:opacity-50">
+            <button disabled={!method || busy} onClick={() => pay("fail")} className="mt-2 w-full text-[10px] font-medium text-text-muted underline disabled:opacity-50">
               Simulate a failed payment
             </button>
           </section>
         )}
-        {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+        {error && <p className="rounded-md border border-red-100 bg-red-50 p-4 text-sm text-red-900">{error}</p>}
       </div>
 
-      <aside className="h-fit rounded-2xl bg-white p-5 text-sm">
-        <h2 className="mb-3 font-bold">Order summary</h2>
+      <aside className="h-fit rounded-md border border-border bg-surface p-6 text-sm">
+        <h2 className="mb-4 font-medium text-ink">Order summary</h2>
         {session ? (
           <>
             {session.bill.lines.map((l) => (
-              <div key={l.variantId} className="flex justify-between py-1">
-                <span>
-                  {l.emoji} {l.qty} × {l.name} <span className="text-zinc-500">{l.unit}</span>
-                </span>
-                <span>{rupees(l.lineTotal)}</span>
+              <div key={l.variantId} className="flex justify-between py-2 text-sm">
+                <span className="text-text-muted">{l.qty} × {l.name} <span className="ml-1 text-[10px]">{l.unit}</span></span>
+                <span className="font-medium text-ink">{rupees(l.lineTotal)}</span>
               </div>
             ))}
-            <div className="mt-2 space-y-1 border-t border-zinc-100 pt-2 text-zinc-600">
+            <div className="mt-3 space-y-1.5 border-t border-border pt-2 text-text-muted">
               <Line k="Items" v={session.bill.itemsTotal} />
               <Line k="Delivery" v={session.bill.deliveryFee} />
               <Line k="Handling" v={session.bill.handlingFee} />
               {session.bill.smallCartFee > 0 && <Line k="Small cart" v={session.bill.smallCartFee} />}
               {session.bill.surgeFee > 0 && <Line k="Surge" v={session.bill.surgeFee} />}
             </div>
-            <div className="mt-2 flex justify-between border-t border-zinc-100 pt-2 text-base font-bold">
+            <div className="mt-3 flex justify-between border-t border-border pt-2 text-base font-bold text-ink">
               <span>To pay</span>
               <span>{rupees(session.amount)}</span>
             </div>
-            <p className="mt-2 text-xs text-zinc-500">Arriving in about {session.etaMinutes} minutes.</p>
+            <p className="mt-2 text-[10px] text-text-muted">Arriving in about {session.etaMinutes} minutes.</p>
           </>
         ) : (
           <>
             {cart.items.map((i) => (
-              <div key={i.variantId} className="flex justify-between py-1">
-                <span>
-                  {i.emoji} {i.qty} × {i.name}
-                </span>
-                <span>{rupees(i.qty * i.price)}</span>
+              <div key={i.variantId} className="flex justify-between py-2 text-sm">
+                <span className="text-text-muted">{i.qty} × {i.name}</span>
+                <span className="font-medium text-ink">{rupees(i.qty * i.price)}</span>
               </div>
             ))}
-            <p className="mt-2 text-xs text-zinc-500">The final price is confirmed once you pick an address.</p>
+            <p className="mt-3 text-[10px] text-text-muted">The final price is confirmed once you pick an address.</p>
           </>
         )}
       </aside>
@@ -227,8 +223,8 @@ function NewAddress({ onSaved }: { onSaved: (a: Address) => void }) {
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
+    setError(null);
     const preset = PRESET_LOCATIONS.find((p) => p.label === form.area) ?? PRESET_LOCATIONS[0];
-    // Small random offset so addresses aren't all on exactly the same point.
     const jitter = () => (Math.random() - 0.5) * 0.004;
     const res = await fetch("/api/addresses", {
       method: "POST",
@@ -243,15 +239,15 @@ function NewAddress({ onSaved }: { onSaved: (a: Address) => void }) {
 
   if (!open)
     return (
-      <button onClick={() => setOpen(true)} className="mt-3 text-sm font-semibold text-brand-700">
+      <button onClick={() => setOpen(true)} className="mt-3 text-sm font-medium text-ink hover:underline">
         + Add a new address
       </button>
     );
   return (
-    <form onSubmit={save} className="mt-3 space-y-2 rounded-xl border border-zinc-200 p-3 text-sm">
+    <form onSubmit={save} className="mt-3 space-y-3 rounded-md border border-border p-4 text-sm">
       <div className="flex gap-2">
         {["Home", "Work", "Other"].map((l) => (
-          <button type="button" key={l} onClick={() => setForm({ ...form, label: l })} className={`rounded-full border px-3 py-1 ${form.label === l ? "border-brand bg-brand-50" : "border-zinc-200"}`}>
+          <button type="button" key={l} onClick={() => setForm({ ...form, label: l })} className={`rounded-full border px-3 py-1 text-[10px] font-medium ${form.label === l ? "border-ink bg-brand-50 text-ink" : "border-border text-text-muted"}`}>
             {l}
           </button>
         ))}
@@ -262,23 +258,25 @@ function NewAddress({ onSaved }: { onSaved: (a: Address) => void }) {
         value={form.line1}
         onChange={(e) => setForm({ ...form, line1: e.target.value })}
         placeholder="Flat / house no., building, street"
-        className="h-10 w-full rounded-lg border border-zinc-300 px-3"
+        className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       />
-      <select value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="h-10 w-full rounded-lg border border-zinc-300 px-3" aria-label="Area">
+      <select value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label="Area">
         {PRESET_LOCATIONS.map((p) => (
           <option key={p.label}>{p.label}</option>
         ))}
       </select>
-      {error && <p className="text-red-700">{error}</p>}
-      <button className="h-10 w-full rounded-lg bg-zinc-900 font-semibold text-white">Save address</button>
+      {error && <p className="text-[10px] text-red-900">{error}</p>}
+      <button className="h-10 w-full rounded-md bg-ink font-medium text-sm text-surface transition-colors hover:bg-brand">
+        Save address
+      </button>
     </form>
   );
 }
 
 const Line = ({ k, v }: { k: string; v: number }) => (
-  <div className="flex justify-between">
-    <span>{k}</span>
-    <span>{v === 0 ? "FREE" : rupees(v)}</span>
+  <div className="flex justify-between text-sm">
+    <span className="text-text-muted">{k}</span>
+    <span className="font-medium text-ink">{v === 0 ? "Free" : rupees(v)}</span>
   </div>
 );
 

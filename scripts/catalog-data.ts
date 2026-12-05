@@ -6,10 +6,10 @@ export interface SeedCategory {
 }
 
 export const STORES = [
-  { name: "Tezly Gachibowli", type: "express", lat: 17.4401, lng: 78.3489, radiusM: 3500, prep: 4, stress: 1 },
-  { name: "Tezly Madhapur", type: "express", lat: 17.4483, lng: 78.3915, radiusM: 3500, prep: 5, stress: 2 },
-  { name: "Tezly Kondapur", type: "express", lat: 17.4615, lng: 78.3635, radiusM: 3000, prep: 4, stress: 0 },
-  { name: "Tezly Mega (long-tail)", type: "longtail", lat: 17.4474, lng: 78.3762, radiusM: 8000, prep: 8, stress: 0 },
+  { name: "FRESIQ Gachibowli", type: "express", lat: 17.4401, lng: 78.3489, radiusM: 3500, prep: 4, stress: 1 },
+  { name: "FRESIQ Madhapur", type: "express", lat: 17.4483, lng: 78.3915, radiusM: 3500, prep: 5, stress: 2 },
+  { name: "FRESIQ Kondapur", type: "express", lat: 17.4615, lng: 78.3635, radiusM: 3000, prep: 4, stress: 0 },
+  { name: "FRESIQ Mega (long-tail)", type: "longtail", lat: 17.4474, lng: 78.3762, radiusM: 8000, prep: 8, stress: 0 },
 ] as const;
 
 export const RIDERS = ["Ravi", "Imran", "Suresh", "Kiran", "Anil", "Farhan", "Venkat", "Rahul"];

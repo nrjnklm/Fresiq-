@@ -9,5 +9,9 @@ export default async function Home() {
   const loc = await getLocation();
   if (!loc?.storeId) return <LocationGate />;
   const layout = await homeLayout(loc.storeId, loc.etaMinutes);
-  return <BlockRenderer blocks={layout.blocks} />;
+  return (
+    <div className="page-container">
+      <BlockRenderer blocks={layout.blocks} />
+    </div>
+  );
 }

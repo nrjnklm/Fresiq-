@@ -2,23 +2,19 @@
 import { useEffect, useState } from "react";
 
 export function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("fresiq-theme") === "dark";
+  });
 
   useEffect(() => {
     const html = document.documentElement;
-    const saved = localStorage.getItem("fresiq-theme");
-    const dark =
-      saved === "dark" || (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    if (dark) html.classList.add("dark");
+    if (isDark) html.classList.add("dark");
     else html.classList.remove("dark");
-    setIsDark(dark);
-  }, []);
+  }, [isDark]);
 
   function toggle() {
-    const html = document.documentElement;
-    const next = !html.classList.contains("dark");
-    if (next) html.classList.add("dark");
-    else html.classList.remove("dark");
+    const next = !isDark;
     localStorage.setItem("fresiq-theme", next ? "dark" : "light");
     setIsDark(next);
   }

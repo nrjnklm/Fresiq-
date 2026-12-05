@@ -1,5 +1,5 @@
-export const APP_NAME = "Tezly";
-export const APP_TAGLINE = "Groceries in minutes";
+export const APP_NAME = "FRESIQ";
+export const APP_TAGLINE = "Fresh groceries. Smarter living.";
 export const CITY = "Hyderabad";
 
 export const PRESET_LOCATIONS = [
@@ -12,4 +12,4 @@ export const PRESET_LOCATIONS = [
 
 export const ORDER_SIM_SECONDS = Number(process.env.ORDER_SIM_SECONDS ?? 30);
 
-export const LOCATION_COOKIE = "tz_loc";
+export const LOCATION_COOKIE = "fq_loc";

@@ -192,7 +192,7 @@ export const shoppingTools = [
   ),
 ];
 
-const SYSTEM = `You are the shopping assistant inside Tezly, a 10-minute grocery delivery app in India.
+const SYSTEM = `You are the shopping assistant inside FRESIQ, a premium grocery delivery app in India.
 Help the shopper find products and build their cart.
 
 How to work:

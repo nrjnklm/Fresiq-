@@ -108,7 +108,7 @@ async function main() {
           name,
           brand,
           category_id: cat.id,
-          description: `${brand} ${name}. Fresh stock delivered from your nearest Tezly store in minutes.`,
+          description: `${brand} ${name}. Fresh stock delivered from your nearest FRESIQ store in minutes.`,
           emoji: sub.emoji,
           tags: tagsRaw,
           attributes: { category: sub.name, shelf_life: sub.name.match(/Vegetables|Fruits|Milk|Bread|Chicken|Fish/) ? "2-5 days" : "6+ months" },

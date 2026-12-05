@@ -1,4 +1,4 @@
--- Tezly schema. Run in order: 0001 → 0002 → 0003.
+-- FRESIQ schema. Run in order: 0001 → 0002 → 0003.
 -- Works on a hosted Supabase project (SQL editor) or with `supabase db push`.
 
 -- Supabase keeps extensions in the "extensions" schema (already on the default search_path).

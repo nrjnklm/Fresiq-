@@ -20,22 +20,26 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
   const products = await categoryProducts(loc.storeId, current.id);
 
   return (
-    <div>
-      <nav className="mb-4 text-sm text-zinc-500">
-        <Link href="/">Home</Link> / <span>{parent.name}</span>
+    <div className="page-container">
+      <nav className="breadcrumbs">
+        <Link href="/" className="breadcrumbs-link">
+          Home
+        </Link>
+        <span>/</span>
+        <span className="breadcrumbs-current">{parent.name}</span>
       </nav>
       <div className="flex gap-4">
-        <aside className="w-24 shrink-0 sm:w-48">
+        <aside className="w-24 shrink-0 sm:w-48 hidden sm:block">
           <ul className="sticky top-24 space-y-1">
             {subs.map((s) => (
               <li key={s.id}>
                 <Link
                   href={`/cn/${parent.slug}/${s.id}`}
-                  className={`flex flex-col items-center gap-1 rounded-lg p-2 text-center text-xs sm:flex-row sm:text-left sm:text-sm ${
-                    s.id === current.id ? "bg-brand-50 font-semibold text-brand-700" : "hover:bg-white"
+                  className={`flex flex-col items-center gap-1 rounded-md p-2 text-center text-xs sm:flex-row sm:text-left sm:text-sm transition-colors ${
+                    s.id === current.id ? "border-brand bg-brand-50 font-semibold text-brand-700" : "border-border bg-surface text-text-muted hover:bg-surface-soft hover:border-brand/30"
                   }`}
                 >
-                  <span className="text-2xl">{s.emoji}</span>
+                  <span className="font-black text-text-muted opacity-50">{s.name.charAt(0).toUpperCase()}</span>
                   <span>{s.name}</span>
                 </Link>
               </li>
@@ -43,9 +47,13 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           </ul>
         </aside>
         <section className="min-w-0 flex-1">
-          <h1 className="mb-4 text-xl font-bold">
-            {current.name} <span className="text-sm font-normal text-zinc-500">({products.length})</span>
-          </h1>
+          <div className="page-header-section">
+            <div>
+              <p className="page-eyebrow">{parent.name}</p>
+              <h1 className="page-title">{current.name}</h1>
+            </div>
+            <span className="rounded-md border border-border px-2 py-0.5 text-[10px] font-medium text-text-muted">{products.length}</span>
+          </div>
           <ProductGrid products={products} />
         </section>
       </div>

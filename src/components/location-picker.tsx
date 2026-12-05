@@ -56,27 +56,30 @@ export function LocationPicker() {
   return (
     <Sheet open={panel === "location"} onClose={() => openPanel(null)} title="Choose delivery location">
       <div className="space-y-5 p-4">
-        <button onClick={useGps} disabled={busy} className="w-full rounded-lg bg-brand py-3 font-semibold text-white disabled:opacity-60">
-          📍 Use my current location
+        <button onClick={useGps} disabled={busy} className="btn-primary disabled:opacity-50">
+          Use my current location
         </button>
-        {message && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{message}</p>}
+        {message && <p className="rounded-md border border-amber-100 bg-amber-50 px-3 py-2 text-[11px] font-medium text-amber-900">{message}</p>}
 
         {addresses.length > 0 && (
           <div>
-            <h3 className="mb-2 text-sm font-semibold text-zinc-500">Saved addresses</h3>
+            <p className="eyebrow text-text-muted">Saved addresses</p>
             <ul className="space-y-2">
               {addresses.map((a) => (
                 <li key={a.id}>
                   <button
                     disabled={busy}
                     onClick={() => choose({ lat: a.lat, lng: a.lng, label: `${a.label} - ${a.line1}`, addressId: a.id })}
-                    className="w-full rounded-lg border border-zinc-200 p-3 text-left hover:border-brand"
+                    className={`w-full flex items-center justify-between rounded-md border p-3 transition-colors ${busy ? "opacity-50" : ""}`}
                   >
-                    <p className="font-semibold">{a.label}</p>
-                    <p className="text-sm text-zinc-600">
-                      {a.line1}
-                      {a.area ? `, ${a.area}` : ""}
-                    </p>
+                    <div>
+                      <p className="font-medium text-ink">{a.label}</p>
+                      <p className="text-xs text-text-muted">
+                        {a.line1}
+                        {a.area ? `, ${a.area}` : ""}
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-semibold text-ink">→</span>
                   </button>
                 </li>
               ))}
@@ -85,10 +88,10 @@ export function LocationPicker() {
         )}
 
         <div>
-          <h3 className="mb-2 text-sm font-semibold text-zinc-500">Popular areas (Hyderabad)</h3>
+          <p className="eyebrow text-text-muted">Popular areas (Hyderabad)</p>
           <div className="grid grid-cols-2 gap-2">
             {PRESET_LOCATIONS.map((p) => (
-              <button key={p.label} disabled={busy} onClick={() => choose({ ...p })} className="rounded-lg border border-zinc-200 p-3 text-left text-sm font-medium hover:border-brand">
+              <button key={p.label} disabled={busy} onClick={() => choose({ ...p })} className="rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-soft disabled:opacity-50">
                 {p.label}
               </button>
             ))}

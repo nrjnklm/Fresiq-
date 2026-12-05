@@ -1,0 +1,1453 @@
+{
+  "curd": {
+    "slug": "curd",
+    "ok": true,
+    "bytes": 80542,
+    "file": "/products/curd.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Curd_in_steel_bowl.jpg/960px-Curd_in_steel_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "lactose-free-milk": {
+    "slug": "lactose-free-milk",
+    "ok": true,
+    "bytes": 79234,
+    "file": "/products/lactose-free-milk.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Bowl_milk_glass.jpg/960px-Bowl_milk_glass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "high-protein-milk": {
+    "slug": "high-protein-milk",
+    "ok": true,
+    "bytes": 281617,
+    "file": "/products/high-protein-milk.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Several_Cartons.jpg/960px-Several_Cartons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "milk": {
+    "slug": "milk",
+    "ok": true,
+    "bytes": 294755,
+    "file": "/products/milk.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Glass_milk_bottle_-_ten_cents_-_Missoula%2C_Montana%2C_filled_with_ash_from_Mount_Saint_Helens_eruption.jpg/960px-Glass_milk_bottle_-_ten_cents_-_Missoula%2C_Montana%2C_filled_with_ash_from_Mount_Saint_Helens_eruption.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "greek-yogurt": {
+    "slug": "greek-yogurt",
+    "ok": true,
+    "bytes": 152724,
+    "file": "/products/greek-yogurt.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Hangop_bord.jpg/960px-Hangop_bord.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "mishti-doi": {
+    "slug": "mishti-doi",
+    "ok": true,
+    "bytes": 75319,
+    "file": "/products/mishti-doi.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Dessert_-_Yogurt_e_Lamponi.jpg/960px-Dessert_-_Yogurt_e_Lamponi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "lassi": {
+    "slug": "lassi",
+    "ok": true,
+    "bytes": 119009,
+    "file": "/products/lassi.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Lassi_and_Bomaby_Biscuits.JPG/960px-Lassi_and_Bomaby_Biscuits.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "buttermilk": {
+    "slug": "buttermilk",
+    "ok": true,
+    "bytes": 81595,
+    "file": "/products/buttermilk.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Butter-making_1.jpg/960px-Butter-making_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "butter": {
+    "slug": "butter",
+    "ok": true,
+    "bytes": 74619,
+    "file": "/products/butter.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Butter_block.JPG/960px-Butter_block.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "paneer": {
+    "slug": "paneer",
+    "ok": true,
+    "bytes": 252275,
+    "file": "/products/paneer.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Panir_Paneer_Indian_cheese_fresh.jpg/960px-Panir_Paneer_Indian_cheese_fresh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cheese": {
+    "slug": "cheese",
+    "ok": true,
+    "bytes": 297562,
+    "file": "/products/cheese.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Cheese_planes.jpg/960px-Cheese_planes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "ghee": {
+    "slug": "ghee",
+    "ok": true,
+    "bytes": 146366,
+    "file": "/products/ghee.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Butterschmalz-3.jpg/960px-Butterschmalz-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "mozzarella": {
+    "slug": "mozzarella",
+    "ok": true,
+    "bytes": 71481,
+    "file": "/products/mozzarella.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Mozzarella_cheese.jpg/960px-Mozzarella_cheese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "bread": {
+    "slug": "bread",
+    "ok": true,
+    "bytes": 58324,
+    "file": "/products/bread.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bread_loaf%2C_vegetable_organic_remains_-_Museo_Egizio%2C_Turin_S_8310_p01.jpg/960px-Bread_loaf%2C_vegetable_organic_remains_-_Museo_Egizio%2C_Turin_S_8310_p01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "brown-bread": {
+    "slug": "brown-bread",
+    "ok": true,
+    "bytes": 316033,
+    "file": "/products/brown-bread.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Rye_and_whole_wheat_bread%2C_September_2009.jpg/960px-Rye_and_whole_wheat_bread%2C_September_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cream": {
+    "slug": "cream",
+    "ok": true,
+    "bytes": 133609,
+    "file": "/products/cream.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Coffee_With_A_Fresh_Cream_%28156331229%29.jpeg/960px-Coffee_With_A_Fresh_Cream_%28156331229%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "pav-buns": {
+    "slug": "pav-buns",
+    "ok": true,
+    "bytes": 219585,
+    "file": "/products/pav-buns.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Bread_rolls_at_a_bakery.jpg/960px-Bread_rolls_at_a_bakery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "eggs": {
+    "slug": "eggs",
+    "ok": true,
+    "bytes": 193973,
+    "file": "/products/eggs.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Stack_of_egg_cartons.jpg/960px-Stack_of_egg_cartons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "multigrain-bread": {
+    "slug": "multigrain-bread",
+    "ok": true,
+    "bytes": 177911,
+    "file": "/products/multigrain-bread.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Mixed_bread_tresses.jpg/960px-Mixed_bread_tresses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "burger-buns": {
+    "slug": "burger-buns",
+    "ok": true,
+    "bytes": 167291,
+    "file": "/products/burger-buns.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/NCI_Visuals_Food_Hamburger.jpg/960px-NCI_Visuals_Food_Hamburger.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "tomato": {
+    "slug": "tomato",
+    "ok": true,
+    "bytes": 209148,
+    "file": "/products/tomato.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Tomatoes_plain_and_sliced.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "potato": {
+    "slug": "potato",
+    "ok": true,
+    "bytes": 86938,
+    "file": "/products/potato.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/a3/234_Solanum_tuberosum_L.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "onion": {
+    "slug": "onion",
+    "ok": true,
+    "bytes": 126737,
+    "file": "/products/onion.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Red_Onion_on_White.JPG/960px-Red_Onion_on_White.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "green-chilli": {
+    "slug": "green-chilli",
+    "ok": true,
+    "bytes": 123994,
+    "file": "/products/green-chilli.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Chili_green.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "coriander": {
+    "slug": "coriander",
+    "ok": true,
+    "bytes": 223029,
+    "file": "/products/coriander.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/A_scene_of_Coriander_leaves.JPG/960px-A_scene_of_Coriander_leaves.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "ginger": {
+    "slug": "ginger",
+    "ok": true,
+    "bytes": 120094,
+    "file": "/products/ginger.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Ginger_Plant_vs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "capsicum": {
+    "slug": "capsicum",
+    "ok": true,
+    "bytes": 100224,
+    "file": "/products/capsicum.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Red_capsicum_and_cross_section.jpg/960px-Red_capsicum_and_cross_section.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "garlic": {
+    "slug": "garlic",
+    "ok": true,
+    "bytes": 70920,
+    "file": "/products/garlic.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Garlic.JPG/960px-Garlic.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "spinach": {
+    "slug": "spinach",
+    "ok": true,
+    "bytes": 209946,
+    "file": "/products/spinach.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Spinach_leaves.jpg/960px-Spinach_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cauliflower": {
+    "slug": "cauliflower",
+    "ok": true,
+    "bytes": 137509,
+    "file": "/products/cauliflower.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Starr_080103-1275_Brassica_oleracea_var._botrytis.jpg/960px-Starr_080103-1275_Brassica_oleracea_var._botrytis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "lemon": {
+    "slug": "lemon",
+    "ok": true,
+    "bytes": 118247,
+    "file": "/products/lemon.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Lemon.jpg/960px-Lemon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "carrot": {
+    "slug": "carrot",
+    "ok": true,
+    "bytes": 665643,
+    "file": "/products/carrot.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Carrots_of_many_colors.jpg/960px-Carrots_of_many_colors.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cucumber": {
+    "slug": "cucumber",
+    "ok": true,
+    "bytes": 300425,
+    "file": "/products/cucumber.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Cucumis_sativus_0001.JPG/960px-Cucumis_sativus_0001.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "banana": {
+    "slug": "banana",
+    "ok": true,
+    "bytes": 245049,
+    "file": "/products/banana.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Kadalikkula.JPG/960px-Kadalikkula.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "apple": {
+    "slug": "apple",
+    "ok": true,
+    "bytes": 143038,
+    "file": "/products/apple.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Red_Apple.jpg/960px-Red_Apple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "mushroom": {
+    "slug": "mushroom",
+    "ok": true,
+    "bytes": 96642,
+    "file": "/products/mushroom.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Agaricus_bisporus_G4.JPG/960px-Agaricus_bisporus_G4.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "pomegranate": {
+    "slug": "pomegranate",
+    "ok": true,
+    "bytes": 136420,
+    "file": "/products/pomegranate.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Pomegranate02_edit.jpg/960px-Pomegranate02_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "papaya": {
+    "slug": "papaya",
+    "ok": true,
+    "bytes": 57380,
+    "file": "/products/papaya.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Papaya_raindrop.jpg/960px-Papaya_raindrop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "orange": {
+    "slug": "orange",
+    "ok": true,
+    "bytes": 274732,
+    "file": "/products/orange.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Ambersweet_oranges.jpg/960px-Ambersweet_oranges.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "grapes": {
+    "slug": "grapes",
+    "ok": true,
+    "bytes": 155544,
+    "file": "/products/grapes.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Green_Grape_3.jpg/960px-Green_Grape_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "avocado": {
+    "slug": "avocado",
+    "ok": true,
+    "bytes": 157498,
+    "file": "/products/avocado.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Avocado11.jpg/960px-Avocado11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "watermelon": {
+    "slug": "watermelon",
+    "ok": true,
+    "bytes": 81968,
+    "file": "/products/watermelon.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/57/Watermelon-garden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "mint": {
+    "slug": "mint",
+    "ok": true,
+    "bytes": 164200,
+    "file": "/products/mint.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Mentha_arvensis_-_p%C3%B5ldm%C3%BCnt_Keila.jpg/960px-Mentha_arvensis_-_p%C3%B5ldm%C3%BCnt_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "curry-leaves": {
+    "slug": "curry-leaves",
+    "ok": true,
+    "bytes": 95362,
+    "file": "/products/curry-leaves.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Murraya_koenigii_botanic_illustration.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "cherry-tomato": {
+    "slug": "cherry-tomato",
+    "ok": true,
+    "bytes": 108340,
+    "file": "/products/cherry-tomato.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Salad_platter.jpg/960px-Salad_platter.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "atta": {
+    "slug": "atta",
+    "ok": true,
+    "bytes": 151776,
+    "file": "/products/atta.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Whole_wheat_grain_flour_being_scooped.jpg/960px-Whole_wheat_grain_flour_being_scooped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "broccoli": {
+    "slug": "broccoli",
+    "ok": true,
+    "bytes": 252409,
+    "file": "/products/broccoli.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Brassica-oleracea-italica-flower.JPG/960px-Brassica-oleracea-italica-flower.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "baby-corn": {
+    "slug": "baby-corn",
+    "ok": true,
+    "bytes": 163826,
+    "file": "/products/baby-corn.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/A_Baby_corn.jpg/960px-A_Baby_corn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "maida": {
+    "slug": "maida",
+    "ok": true,
+    "bytes": 193810,
+    "file": "/products/maida.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Bristol_MMB_%C2%ABB1_CWS_Flour_Mills.jpg/960px-Bristol_MMB_%C2%ABB1_CWS_Flour_Mills.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "basmati-rice": {
+    "slug": "basmati-rice",
+    "ok": true,
+    "bytes": 154991,
+    "file": "/products/basmati-rice.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/07/Khyma_and_Basmati_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "rava": {
+    "slug": "rava",
+    "ok": true,
+    "bytes": 96252,
+    "file": "/products/rava.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Rava_idli_sambhar.jpg/960px-Rava_idli_sambhar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "sona-masoori-rice": {
+    "slug": "sona-masoori-rice",
+    "ok": true,
+    "bytes": 235135,
+    "file": "/products/sona-masoori-rice.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/WhiteRice.jpg/960px-WhiteRice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "besan": {
+    "slug": "besan",
+    "ok": true,
+    "bytes": 171527,
+    "file": "/products/besan.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Besan_Laddoo_in_preparation.jpg/960px-Besan_Laddoo_in_preparation.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "brown-rice": {
+    "slug": "brown-rice",
+    "ok": true,
+    "bytes": 317339,
+    "file": "/products/brown-rice.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Buying_some_brown_rice_with_our_own_bag_at_The_Captain_Pig.jpg/960px-Buying_some_brown_rice_with_our_own_bag_at_The_Captain_Pig.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "zucchini": {
+    "slug": "zucchini",
+    "ok": true,
+    "bytes": 160292,
+    "file": "/products/zucchini.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/TwinZucchini.jpg/960px-TwinZucchini.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "idli-rice": {
+    "slug": "idli-rice",
+    "ok": true,
+    "bytes": 195448,
+    "file": "/products/idli-rice.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Rice_grains_%28IRRI%29.jpg/960px-Rice_grains_%28IRRI%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "toor-dal": {
+    "slug": "toor-dal",
+    "ok": true,
+    "bytes": 101608,
+    "file": "/products/toor-dal.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Mix_lentils_Uttapam_P_20190410_144727_DF.jpg/960px-Mix_lentils_Uttapam_P_20190410_144727_DF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "moong-dal": {
+    "slug": "moong-dal",
+    "ok": true,
+    "bytes": 118713,
+    "file": "/products/moong-dal.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Vigna_radiata_MHNT.BOT.2009.17.4.jpg/960px-Vigna_radiata_MHNT.BOT.2009.17.4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "chana-dal": {
+    "slug": "chana-dal",
+    "ok": true,
+    "bytes": 217664,
+    "file": "/products/chana-dal.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Sa-whitegreen-chickpea.jpg/960px-Sa-whitegreen-chickpea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "poha": {
+    "slug": "poha",
+    "ok": true,
+    "bytes": 168723,
+    "file": "/products/poha.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Poha%2C_a_snack_made_of_flattened_rice.jpg/960px-Poha%2C_a_snack_made_of_flattened_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "kabuli-chana": {
+    "slug": "kabuli-chana",
+    "ok": true,
+    "bytes": 217664,
+    "file": "/products/kabuli-chana.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Sa-whitegreen-chickpea.jpg/960px-Sa-whitegreen-chickpea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "rajma": {
+    "slug": "rajma",
+    "ok": true,
+    "bytes": 160791,
+    "file": "/products/rajma.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Rajma%2C_kidney_beans%2C_served_with_chawal%2C_rice.jpg/960px-Rajma%2C_kidney_beans%2C_served_with_chawal%2C_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "urad-dal": {
+    "slug": "urad-dal",
+    "ok": true,
+    "bytes": 266526,
+    "file": "/products/urad-dal.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Black_gram.jpg/960px-Black_gram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "masoor-dal": {
+    "slug": "masoor-dal",
+    "ok": true,
+    "bytes": 174020,
+    "file": "/products/masoor-dal.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/3_types_of_lentil.jpg/960px-3_types_of_lentil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "olive-oil": {
+    "slug": "olive-oil",
+    "ok": true,
+    "bytes": 188287,
+    "file": "/products/olive-oil.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Olive_oil_from_Oneglia.jpg/960px-Olive_oil_from_Oneglia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "mustard-oil": {
+    "slug": "mustard-oil",
+    "ok": true,
+    "bytes": 221034,
+    "file": "/products/mustard-oil.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Mustard_Oil_%26_Seeds_-_Kolkata_2003-10-31_00537.JPG/960px-Mustard_Oil_%26_Seeds_-_Kolkata_2003-10-31_00537.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "sunflower-oil": {
+    "slug": "sunflower-oil",
+    "ok": true,
+    "bytes": 123739,
+    "file": "/products/sunflower-oil.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/2022_sunflower_oil_-_manufacturing_dates_02.jpg/960px-2022_sunflower_oil_-_manufacturing_dates_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "groundnut-oil": {
+    "slug": "groundnut-oil",
+    "ok": true,
+    "bytes": 203251,
+    "file": "/products/groundnut-oil.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Peanut_oil_bottle.jpg/960px-Peanut_oil_bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "rice-bran-oil": {
+    "slug": "rice-bran-oil",
+    "ok": true,
+    "bytes": 203251,
+    "file": "/products/rice-bran-oil.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Peanut_oil_bottle.jpg/960px-Peanut_oil_bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "turmeric": {
+    "slug": "turmeric",
+    "ok": true,
+    "bytes": 89559,
+    "file": "/products/turmeric.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Curcuma_longa_roots.jpg/960px-Curcuma_longa_roots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cumin": {
+    "slug": "cumin",
+    "ok": true,
+    "bytes": 188466,
+    "file": "/products/cumin.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Seeds_of_Cumin.jpg/960px-Seeds_of_Cumin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "garam-masala": {
+    "slug": "garam-masala",
+    "ok": true,
+    "bytes": 100671,
+    "file": "/products/garam-masala.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Garam_Masala-spice.jpg/960px-Garam_Masala-spice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "coriander-powder": {
+    "slug": "coriander-powder",
+    "ok": true,
+    "bytes": 295440,
+    "file": "/products/coriander-powder.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Coriander_powder.JPG/960px-Coriander_powder.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "biryani-masala": {
+    "slug": "biryani-masala",
+    "ok": true,
+    "bytes": 119465,
+    "file": "/products/biryani-masala.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/43/Biryani_Rice_with_Goat_Masala_and_Lamb_Rogan_Josh_-_Zam_Zam_%28415375255%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "kasuri-methi": {
+    "slug": "kasuri-methi",
+    "ok": true,
+    "bytes": 215621,
+    "file": "/products/kasuri-methi.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Spices%2C_seasonings%2C_herbs_and_vegetables.jpg/960px-Spices%2C_seasonings%2C_herbs_and_vegetables.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "red-chilli-powder": {
+    "slug": "red-chilli-powder",
+    "ok": true,
+    "bytes": 737953,
+    "file": "/products/red-chilli-powder.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Red_Thai_Chillies.jpg/960px-Red_Thai_Chillies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "paneer-butter-masala": {
+    "slug": "paneer-butter-masala",
+    "ok": true,
+    "bytes": 403596,
+    "file": "/products/paneer-butter-masala.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Chicken_Butter_Masala_with_Basmati_Rice.jpg/960px-Chicken_Butter_Masala_with_Basmati_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "salt": {
+    "slug": "salt",
+    "ok": true,
+    "bytes": 267728,
+    "file": "/products/salt.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Glass_salt_cellar_1720.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "sugar": {
+    "slug": "sugar",
+    "ok": true,
+    "bytes": 278307,
+    "file": "/products/sugar.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/A_smoky_day_at_the_Sugar_Bowl--Hupa.jpg/960px-A_smoky_day_at_the_Sugar_Bowl--Hupa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "mayonnaise": {
+    "slug": "mayonnaise",
+    "ok": true,
+    "bytes": 182474,
+    "file": "/products/mayonnaise.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/87/Mayonnaise_Jar_550x900.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "ketchup": {
+    "slug": "ketchup",
+    "ok": true,
+    "bytes": 53410,
+    "file": "/products/ketchup.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Ketchup.jpg/960px-Ketchup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "peanut-butter": {
+    "slug": "peanut-butter",
+    "ok": true,
+    "bytes": 204591,
+    "file": "/products/peanut-butter.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Peanut_butter_14juni09_001.jpg/960px-Peanut_butter_14juni09_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "jam": {
+    "slug": "jam",
+    "ok": true,
+    "bytes": 285288,
+    "file": "/products/jam.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Fruit_jam.JPG/960px-Fruit_jam.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "green-chutney": {
+    "slug": "green-chutney",
+    "ok": true,
+    "bytes": 120617,
+    "file": "/products/green-chutney.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Green_chutney_from_Paradise_restaurant_Hyderabad_3985.JPG/960px-Green_chutney_from_Paradise_restaurant_Hyderabad_3985.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "potato-chips": {
+    "slug": "potato-chips",
+    "ok": true,
+    "bytes": 165380,
+    "file": "/products/potato-chips.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Potato-Chips.jpg/960px-Potato-Chips.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "pasta-sauce": {
+    "slug": "pasta-sauce",
+    "ok": true,
+    "bytes": 209148,
+    "file": "/products/pasta-sauce.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Tomatoes_plain_and_sliced.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "honey": {
+    "slug": "honey",
+    "ok": true,
+    "bytes": 82522,
+    "file": "/products/honey.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Antique_Glass_Honey_Jar_With_Rusted_Metal_Cap_%2831009798197%29.jpg/960px-Antique_Glass_Honey_Jar_With_Rusted_Metal_Cap_%2831009798197%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "soy-sauce": {
+    "slug": "soy-sauce",
+    "ok": true,
+    "bytes": 47399,
+    "file": "/products/soy-sauce.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Soy_sauce_2.jpg/960px-Soy_sauce_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "bhujia": {
+    "slug": "bhujia",
+    "ok": true,
+    "bytes": 126335,
+    "file": "/products/bhujia.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Indian_Snacks_%28Namkeen%29.jpg/960px-Indian_Snacks_%28Namkeen%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "nachos": {
+    "slug": "nachos",
+    "ok": true,
+    "bytes": 238224,
+    "file": "/products/nachos.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Nachos-cheese.jpg/960px-Nachos-cheese.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "peanuts": {
+    "slug": "peanuts",
+    "ok": true,
+    "bytes": 466146,
+    "file": "/products/peanuts.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg/960px-Arachis_hypogaea_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-163.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "biscuits": {
+    "slug": "biscuits",
+    "ok": true,
+    "bytes": 104071,
+    "file": "/products/biscuits.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Koekjestrommel_open.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "cookies": {
+    "slug": "cookies",
+    "ok": true,
+    "bytes": 104071,
+    "file": "/products/cookies.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Koekjestrommel_open.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "popcorn": {
+    "slug": "popcorn",
+    "ok": true,
+    "bytes": 173279,
+    "file": "/products/popcorn.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Popcorn_Christian_Church.jpg/960px-Popcorn_Christian_Church.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "khakhra": {
+    "slug": "khakhra",
+    "ok": true,
+    "bytes": 237711,
+    "file": "/products/khakhra.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Stack_of_papadums.jpg/960px-Stack_of_papadums.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "gulab-jamun": {
+    "slug": "gulab-jamun",
+    "ok": true,
+    "bytes": 80900,
+    "file": "/products/gulab-jamun.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/KalaJamoon.JPG/960px-KalaJamoon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "chocolate": {
+    "slug": "chocolate",
+    "ok": true,
+    "bytes": 344085,
+    "file": "/products/chocolate.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Milky_Way_IR_Spitzer.jpg/960px-Milky_Way_IR_Spitzer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cola": {
+    "slug": "cola",
+    "ok": true,
+    "bytes": 178779,
+    "file": "/products/cola.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_%28Germany%29.jpg/960px-15-09-26-RalfR-WLC-0098_-_Coca-Cola_glass_bottle_%28Germany%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "lemon-soda": {
+    "slug": "lemon-soda",
+    "ok": true,
+    "bytes": 207423,
+    "file": "/products/lemon-soda.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Cider_%28lemon-lime_drink%29.jpg/960px-Cider_%28lemon-lime_drink%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "gummy-bears": {
+    "slug": "gummy-bears",
+    "ok": true,
+    "bytes": 119491,
+    "file": "/products/gummy-bears.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Gummy-bear_2006-06-02.jpg/960px-Gummy-bear_2006-06-02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "ginger-ale": {
+    "slug": "ginger-ale",
+    "ok": true,
+    "bytes": 57087,
+    "file": "/products/ginger-ale.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/48/Ginger_ale_bottles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "fruit-juice": {
+    "slug": "fruit-juice",
+    "ok": true,
+    "bytes": 402613,
+    "file": "/products/fruit-juice.png",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/93/Watermelon_Juice_in_a_paper_glass_Held_by_a_Beautiful_Friend.PNG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "soan-papdi": {
+    "slug": "soan-papdi",
+    "ok": true,
+    "bytes": 115453,
+    "file": "/products/soan-papdi.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Basundi_Indian_Dessert_Mithai_Sweets.jpg/960px-Basundi_Indian_Dessert_Mithai_Sweets.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "orange-fizz": {
+    "slug": "orange-fizz",
+    "ok": true,
+    "bytes": 204001,
+    "file": "/products/orange-fizz.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Orangeade.jpg/960px-Orangeade.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "coconut-water": {
+    "slug": "coconut-water",
+    "ok": true,
+    "bytes": 94278,
+    "file": "/products/coconut-water.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/2013-01-24_18-09-34-Coconut-10f.jpg/960px-2013-01-24_18-09-34-Coconut-10f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "mango-drink": {
+    "slug": "mango-drink",
+    "ok": true,
+    "bytes": 35050,
+    "file": "/products/mango-drink.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Mango_and_cross_sections.jpg/960px-Mango_and_cross_sections.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "water": {
+    "slug": "water",
+    "ok": true,
+    "bytes": 81826,
+    "file": "/products/water.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Metal_Water_Bottles.jpeg/960px-Metal_Water_Bottles.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "orange-juice": {
+    "slug": "orange-juice",
+    "ok": true,
+    "bytes": 230967,
+    "file": "/products/orange-juice.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Orange_juice_1.jpg/960px-Orange_juice_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cold-coffee": {
+    "slug": "cold-coffee",
+    "ok": true,
+    "bytes": 196218,
+    "file": "/products/cold-coffee.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Panoramic_view_of_Los_Angeles%2C_looking_southeast_from_Fourth_Street_and_Grand_Avenue%2C_ca.1913_%28CHS-5802%29.jpg/960px-Panoramic_view_of_Los_Angeles%2C_looking_southeast_from_Fourth_Street_and_Grand_Avenue%2C_ca.1913_%28CHS-5802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "energy-drink": {
+    "slug": "energy-drink",
+    "ok": true,
+    "bytes": 142551,
+    "file": "/products/energy-drink.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/4/41/Battery_Energy_Drink-can-bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "tea": {
+    "slug": "tea",
+    "ok": true,
+    "bytes": 98402,
+    "file": "/products/tea.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Hostmaster_Tea_Cup_-_Cobalt.JPG/960px-Hostmaster_Tea_Cup_-_Cobalt.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "green-tea": {
+    "slug": "green-tea",
+    "ok": true,
+    "bytes": 141701,
+    "file": "/products/green-tea.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Cup_of_Green_Tea_and_Snacks.jpg/960px-Cup_of_Green_Tea_and_Snacks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "instant-coffee": {
+    "slug": "instant-coffee",
+    "ok": true,
+    "bytes": 227696,
+    "file": "/products/instant-coffee.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/84/Instant_Coffee_In_a_Glass_Jar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "chai": {
+    "slug": "chai",
+    "ok": true,
+    "bytes": 181746,
+    "file": "/products/chai.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Masala_Chai.JPG/960px-Masala_Chai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "oats": {
+    "slug": "oats",
+    "ok": true,
+    "bytes": 59625,
+    "file": "/products/oats.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/97/Rolled_oats.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "filter-coffee": {
+    "slug": "filter-coffee",
+    "ok": true,
+    "bytes": 63312,
+    "file": "/products/filter-coffee.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/84/Indian_filter_coffee_in_Dabarah.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "corn-flakes": {
+    "slug": "corn-flakes",
+    "ok": true,
+    "bytes": 86388,
+    "file": "/products/corn-flakes.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Spoonful_of_cereal.jpg/960px-Spoonful_of_cereal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "dosa": {
+    "slug": "dosa",
+    "ok": true,
+    "bytes": 112090,
+    "file": "/products/dosa.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Dosa-chutney-sambhar.jpg/960px-Dosa-chutney-sambhar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "upma": {
+    "slug": "upma",
+    "ok": true,
+    "bytes": 196902,
+    "file": "/products/upma.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Upma..JPG/960px-Upma..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "instant-noodles": {
+    "slug": "instant-noodles",
+    "ok": true,
+    "bytes": 159866,
+    "file": "/products/instant-noodles.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Lobster_instant_noodle.jpg/960px-Lobster_instant_noodle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "hakka-noodles": {
+    "slug": "hakka-noodles",
+    "ok": true,
+    "bytes": 185230,
+    "file": "/products/hakka-noodles.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Char_Kway_Teow_in_Hong_Kong.jpg/960px-Char_Kway_Teow_in_Hong_Kong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "muesli": {
+    "slug": "muesli",
+    "ok": true,
+    "bytes": 209323,
+    "file": "/products/muesli.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Alnatura_Muesli_Kundin.jpg/960px-Alnatura_Muesli_Kundin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cup-noodles": {
+    "slug": "cup-noodles",
+    "ok": true,
+    "bytes": 144066,
+    "file": "/products/cup-noodles.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cup_Noodles.jpg/960px-Cup_Noodles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "penne-pasta": {
+    "slug": "penne-pasta",
+    "ok": true,
+    "bytes": 139605,
+    "file": "/products/penne-pasta.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Penne_ao_molho_Pomodoro_e_Polpetone_-_Spoleto.jpg/960px-Penne_ao_molho_Pomodoro_e_Polpetone_-_Spoleto.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "spaghetti": {
+    "slug": "spaghetti",
+    "ok": true,
+    "bytes": 115117,
+    "file": "/products/spaghetti.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Drying_Spaghetti_in_Gragnano.jpg/960px-Drying_Spaghetti_in_Gragnano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "frozen-peas": {
+    "slug": "frozen-peas",
+    "ok": true,
+    "bytes": 287101,
+    "file": "/products/frozen-peas.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Doperwt_rijserwt_peulen_Pisum_sativum.jpg/960px-Doperwt_rijserwt_peulen_Pisum_sativum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "french-fries": {
+    "slug": "french-fries",
+    "ok": true,
+    "bytes": 309940,
+    "file": "/products/french-fries.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Plate_of_chips_at_the_Chalet_Cafe%2C_Cowfold%2C_West_Sussex%2C_England.jpg/960px-Plate_of_chips_at_the_Chalet_Cafe%2C_Cowfold%2C_West_Sussex%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "dal-makhani": {
+    "slug": "dal-makhani",
+    "ok": true,
+    "bytes": 113787,
+    "file": "/products/dal-makhani.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Dal_Makhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "ice-cream": {
+    "slug": "ice-cream",
+    "ok": true,
+    "bytes": 315098,
+    "file": "/products/ice-cream.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ice_Cream_dessert_02.jpg/960px-Ice_Cream_dessert_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "momos": {
+    "slug": "momos",
+    "ok": true,
+    "bytes": 321334,
+    "file": "/products/momos.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Homemade_Momos_Dumplings_getting_boiled.jpg/960px-Homemade_Momos_Dumplings_getting_boiled.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "paneer-tikka": {
+    "slug": "paneer-tikka",
+    "ok": true,
+    "bytes": 183044,
+    "file": "/products/paneer-tikka.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/960px-Panir_Tikka_Indian_cheese_grilled.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "chicken": {
+    "slug": "chicken",
+    "ok": true,
+    "bytes": 86361,
+    "file": "/products/chicken.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Chicken_makhani.jpg/960px-Chicken_makhani.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "aloo-tikki": {
+    "slug": "aloo-tikki",
+    "ok": true,
+    "bytes": 244371,
+    "file": "/products/aloo-tikki.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Aloo_Tikki_served_with_chutneys.jpg/960px-Aloo_Tikki_served_with_chutneys.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "biryani": {
+    "slug": "biryani",
+    "ok": true,
+    "bytes": 183509,
+    "file": "/products/biryani.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Dum_Biryani_Plate.jpg/960px-Dum_Biryani_Plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "baby-wipes": {
+    "slug": "baby-wipes",
+    "ok": true,
+    "bytes": 238901,
+    "file": "/products/baby-wipes.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/03/Baby_Wipes_at_Kroger.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "fish": {
+    "slug": "fish",
+    "ok": true,
+    "bytes": 134617,
+    "file": "/products/fish.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Spengers_Fresh_Fish_Grotto_1.jpg/960px-Spengers_Fresh_Fish_Grotto_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "mutton": {
+    "slug": "mutton",
+    "ok": true,
+    "bytes": 219749,
+    "file": "/products/mutton.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Raw_lamb_cutlets_with_shredded_ginger_and_rosemary.jpg/960px-Raw_lamb_cutlets_with_shredded_ginger_and_rosemary.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "diapers": {
+    "slug": "diapers",
+    "ok": true,
+    "bytes": 171801,
+    "file": "/products/diapers.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Cloth_diaper3.jpg/960px-Cloth_diaper3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "prawns": {
+    "slug": "prawns",
+    "ok": true,
+    "bytes": 178578,
+    "file": "/products/prawns.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Panda_Express_Three_Crispy_Shrimp_%2831676565691%29.jpg/960px-Panda_Express_Three_Crispy_Shrimp_%2831676565691%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "soap": {
+    "slug": "soap",
+    "ok": true,
+    "bytes": 81654,
+    "file": "/products/soap.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/A_bar_of_soap.jpg/960px-A_bar_of_soap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "baby-lotion": {
+    "slug": "baby-lotion",
+    "ok": true,
+    "bytes": 175809,
+    "file": "/products/baby-lotion.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Cocktail_Bar_perfume_box_detail_02_-_Jean_Patou_Louis_S%C3%BCe_Brosse_Glassworks_%2839685134972%29.jpg/960px-Cocktail_Bar_perfume_box_detail_02_-_Jean_Patou_Louis_S%C3%BCe_Brosse_Glassworks_%2839685134972%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "body-wash": {
+    "slug": "body-wash",
+    "ok": true,
+    "bytes": 269959,
+    "file": "/products/body-wash.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/16/Bottle%2C_Yoruba_people%2C_Nigeria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "baby-shampoo": {
+    "slug": "baby-shampoo",
+    "ok": true,
+    "bytes": 192080,
+    "file": "/products/baby-shampoo.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/A_bottle_of_Aveeno_Baby_Wash_%26_Shampoo_02.jpg/960px-A_bottle_of_Aveeno_Baby_Wash_%26_Shampoo_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "lotion": {
+    "slug": "lotion",
+    "ok": true,
+    "bytes": 160342,
+    "file": "/products/lotion.jpg"
+  },
+  "baby-cereal": {
+    "slug": "baby-cereal",
+    "ok": true,
+    "bytes": 213403,
+    "file": "/products/baby-cereal.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Gerber%27s_Baby_Box_Food.jpg/960px-Gerber%27s_Baby_Box_Food.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "shampoo": {
+    "slug": "shampoo",
+    "ok": true,
+    "bytes": 68613,
+    "file": "/products/shampoo.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex.jpg/960px-Shampoo_Bottle_made_of_PLA-Blend_Bio-Flex.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "hand-wash": {
+    "slug": "hand-wash",
+    "ok": true,
+    "bytes": 226656,
+    "file": "/products/hand-wash.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Mechanical_Hands_Manipulators_ORNL_%288740409221%29.jpg/960px-Mechanical_Hands_Manipulators_ORNL_%288740409221%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "toothpaste": {
+    "slug": "toothpaste",
+    "ok": true,
+    "bytes": 184260,
+    "file": "/products/toothpaste.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Vitis_Dentaid_toothpaste_tube%2C_Hillegersberg%2C_Rotterdam_%282021%29_02.jpg/960px-Vitis_Dentaid_toothpaste_tube%2C_Hillegersberg%2C_Rotterdam_%282021%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "toothbrush": {
+    "slug": "toothbrush",
+    "ok": true,
+    "bytes": 128109,
+    "file": "/products/toothbrush.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Toothbrush_x3_20050716_001.jpg/960px-Toothbrush_x3_20050716_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "hair-oil": {
+    "slug": "hair-oil",
+    "ok": true,
+    "bytes": 89658,
+    "file": "/products/hair-oil.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Bottle%2C_hair_oil_%28AM_1965.78.847-1%29.jpg/960px-Bottle%2C_hair_oil_%28AM_1965.78.847-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "antiseptic": {
+    "slug": "antiseptic",
+    "ok": true,
+    "bytes": 120648,
+    "file": "/products/antiseptic.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/%27Branalcane%27_tonic%2C_London%2C_England%2C_1895-1930_Wellcome_L0059027.jpg/960px-%27Branalcane%27_tonic%2C_London%2C_England%2C_1895-1930_Wellcome_L0059027.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "detergent": {
+    "slug": "detergent",
+    "ok": true,
+    "bytes": 45771,
+    "file": "/products/detergent.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Plastic_spoon_n_Laundry_detergent_n_Washing_powder_in_white.jpg/960px-Plastic_spoon_n_Laundry_detergent_n_Washing_powder_in_white.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "vitamin": {
+    "slug": "vitamin",
+    "ok": true,
+    "bytes": 112275,
+    "file": "/products/vitamin.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/B_vitamin_supplement_tablets.jpg/960px-B_vitamin_supplement_tablets.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "bandage": {
+    "slug": "bandage",
+    "ok": true,
+    "bytes": 96208,
+    "file": "/products/bandage.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Cloth_strips_with_blood_-_Public_Domain.jpg/960px-Cloth_strips_with_blood_-_Public_Domain.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "ors": {
+    "slug": "ors",
+    "ok": true,
+    "bytes": 84615,
+    "file": "/products/ors.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Compare_of_sports_drinks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "dishwash-liquid": {
+    "slug": "dishwash-liquid",
+    "ok": true,
+    "bytes": 161032,
+    "file": "/products/dishwash-liquid.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tesco_and_Sainsburys_own_dishwashing_liquid.jpg/960px-Tesco_and_Sainsburys_own_dishwashing_liquid.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "floor-cleaner": {
+    "slug": "floor-cleaner",
+    "ok": true,
+    "bytes": 153315,
+    "file": "/products/floor-cleaner.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Blue_bucket_with_Bruce_hardwood_floor_cleaner.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "dishwash-bar": {
+    "slug": "dishwash-bar",
+    "ok": true,
+    "bytes": 89086,
+    "file": "/products/dishwash-bar.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Soap_in_blue_dish.JPG/960px-Soap_in_blue_dish.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "garbage-bags": {
+    "slug": "garbage-bags",
+    "ok": true,
+    "bytes": 340524,
+    "file": "/products/garbage-bags.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Selection_Clumping_Cat_Litter_Jug_%2833270513293%29.jpg/960px-Selection_Clumping_Cat_Litter_Jug_%2833270513293%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "kitchen-towels": {
+    "slug": "kitchen-towels",
+    "ok": false,
+    "reason": "rate limited"
+  },
+  "toilet-cleaner": {
+    "slug": "toilet-cleaner",
+    "ok": true,
+    "bytes": 111127,
+    "file": "/products/toilet-cleaner.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/ToiletDuck200706251755.jpg/960px-ToiletDuck200706251755.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "dog-food": {
+    "slug": "dog-food",
+    "ok": true,
+    "bytes": 103835,
+    "file": "/products/dog-food.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Large_Dog_food_bowl.jpg/960px-Large_Dog_food_bowl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cat-food": {
+    "slug": "cat-food",
+    "ok": true,
+    "bytes": 42511,
+    "file": "/products/cat-food.jpg",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Catdryfood.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "title": ""
+  },
+  "aluminium-foil": {
+    "slug": "aluminium-foil",
+    "ok": true,
+    "bytes": 120141,
+    "file": "/products/aluminium-foil.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Schaumrolle_in_the_making_-_part_1.jpg/960px-Schaumrolle_in_the_making_-_part_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "ball-pens": {
+    "slug": "ball-pens",
+    "ok": true,
+    "bytes": 60445,
+    "file": "/products/ball-pens.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Macro_Biro_writing2.jpg/960px-Macro_Biro_writing2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "dog-treats": {
+    "slug": "dog-treats",
+    "ok": true,
+    "bytes": 111317,
+    "file": "/products/dog-treats.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Dog_with_treat.jpg/960px-Dog_with_treat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "mosquito-repellent": {
+    "slug": "mosquito-repellent",
+    "ok": true,
+    "bytes": 132783,
+    "file": "/products/mosquito-repellent.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/OFF%21_is_an_insect_repellent.jpg/960px-OFF%21_is_an_insect_repellent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "sticky-notes": {
+    "slug": "sticky-notes",
+    "ok": false,
+    "reason": "rate limited"
+  },
+  "batteries": {
+    "slug": "batteries",
+    "ok": true,
+    "bytes": 62307,
+    "file": "/products/batteries.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/02_-_Single_Energizer_Battery.jpg/960px-02_-_Single_Energizer_Battery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "led-bulb": {
+    "slug": "led-bulb",
+    "ok": true,
+    "bytes": 29562,
+    "file": "/products/led-bulb.png",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Led_light_bulb_-_led_lamp_2.png/960px-Led_light_bulb_-_led_lamp_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "notebook": {
+    "slug": "notebook",
+    "ok": true,
+    "bytes": 303643,
+    "file": "/products/notebook.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Fietspad_naar_campus_Diepenbeek.JPG/960px-Fietspad_naar_campus_Diepenbeek.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "usb-cable": {
+    "slug": "usb-cable",
+    "ok": true,
+    "bytes": 158663,
+    "file": "/products/usb-cable.jpg",
+    "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/USB_A_%26_B_cable.agr.jpg/960px-USB_A_%26_B_cable.agr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "title": ""
+  },
+  "cat-dairy": {
+    "slug": "cat-dairy",
+    "ok": true,
+    "bytes": 65911,
+    "file": "/products/cat-dairy.jpg"
+  },
+  "cat-produce": {
+    "slug": "cat-produce",
+    "ok": true,
+    "bytes": 225904,
+    "file": "/products/cat-produce.jpg"
+  },
+  "cat-grains": {
+    "slug": "cat-grains",
+    "ok": true,
+    "bytes": 141915,
+    "file": "/products/cat-grains.jpg"
+  },
+  "cat-spices": {
+    "slug": "cat-spices",
+    "ok": true,
+    "bytes": 212009,
+    "file": "/products/cat-spices.jpg"
+  },
+  "cat-snacks": {
+    "slug": "cat-snacks",
+    "ok": false,
+    "reason": "rate limited"
+  },
+  "cat-drinks": {
+    "slug": "cat-drinks",
+    "ok": true,
+    "bytes": 229761,
+    "file": "/products/cat-drinks.jpg"
+  },
+  "cat-tea": {
+    "slug": "cat-tea",
+    "ok": true,
+    "bytes": 196720,
+    "file": "/products/cat-tea.jpg"
+  },
+  "cat-frozen": {
+    "slug": "cat-frozen",
+    "ok": true,
+    "bytes": 298468,
+    "file": "/products/cat-frozen.jpg"
+  },
+  "cat-meat": {
+    "slug": "cat-meat",
+    "ok": true,
+    "bytes": 348970,
+    "file": "/products/cat-meat.jpg"
+  },
+  "cat-baby": {
+    "slug": "cat-baby",
+    "ok": true,
+    "bytes": 240251,
+    "file": "/products/cat-baby.jpg"
+  },
+  "cat-personal": {
+    "slug": "cat-personal",
+    "ok": true,
+    "bytes": 83928,
+    "file": "/products/cat-personal.jpg"
+  },
+  "cat-cleaning": {
+    "slug": "cat-cleaning",
+    "ok": true,
+    "bytes": 118195,
+    "file": "/products/cat-cleaning.jpg"
+  },
+  "cat-pet": {
+    "slug": "cat-pet",
+    "ok": true,
+    "bytes": 260109,
+    "file": "/products/cat-pet.jpg"
+  },
+  "cat-stationery": {
+    "slug": "cat-stationery",
+    "ok": true,
+    "bytes": 188382,
+    "file": "/products/cat-stationery.jpg"
+  }
+}

@@ -27,7 +27,7 @@ export default function AccountPage() {
   if (!userEmail)
     return (
       <div className="py-20 text-center">
-        <Link href="/login?next=/account" className="rounded-lg bg-brand px-5 py-3 font-semibold text-white">
+        <Link href="/login?next=/account" className="btn-primary">
           Log in
         </Link>
       </div>
@@ -45,32 +45,32 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      <section className="rounded-2xl bg-white p-5">
-        <p className="text-sm text-zinc-500">Logged in as</p>
-        <p className="text-lg font-semibold">{userEmail}</p>
+    <div className="mx-auto max-w-2xl space-y-6">
+      <section className="rounded-md border border-border bg-surface p-5">
+        <p className="text-[10px] font-semibold text-text-muted uppercase tracking-widest">Account</p>
+        <p className="text-lg font-medium text-ink">{userEmail}</p>
       </section>
       <nav className="grid grid-cols-2 gap-3">
-        <Link href="/orders" className="rounded-2xl bg-white p-4 font-semibold hover:shadow-md">
-          📦 My orders
+        <Link href="/orders" className="rounded-md border border-border bg-surface p-4 text-left font-medium text-ink transition-colors hover:bg-surface-soft hover:border-brand/30">
+          My orders
         </Link>
-        <button onClick={logout} className="rounded-2xl bg-white p-4 text-left font-semibold hover:shadow-md">
-          🚪 Log out
+        <button onClick={logout} className="rounded-md border border-border bg-surface p-4 text-left font-medium text-ink transition-colors hover:bg-surface-soft hover:border-brand/30">
+          Log out
         </button>
       </nav>
-      <section className="rounded-2xl bg-white p-5">
-        <h2 className="mb-3 font-bold">Saved addresses</h2>
+      <section className="rounded-md border border-border bg-surface p-5">
+        <p className="text-[10px] font-semibold text-text-muted uppercase tracking-widest">Saved addresses</p>
         {addresses.length === 0 ? (
-          <p className="text-sm text-zinc-500">No addresses yet. You can add one at checkout.</p>
+          <p className="text-sm text-text-muted">No addresses yet. You can add one at checkout.</p>
         ) : (
-          <ul className="divide-y divide-zinc-100">
+          <ul className="divide-y divide-border">
             {addresses.map((a) => (
-              <li key={a.id} className="flex items-center justify-between py-2 text-sm">
-                <span>
-                  <b>{a.label}</b> · {a.line1}
+              <li key={a.id} className="flex items-center justify-between py-3 text-sm">
+                <span className="text-text-muted">
+                  <b className="text-ink">{a.label}</b> · {a.line1}
                   {a.area ? `, ${a.area}` : ""}
                 </span>
-                <button onClick={() => remove(a.id)} className="text-xs font-semibold text-red-700">
+                <button onClick={() => remove(a.id)} className="text-[10px] font-semibold text-red-900">
                   Delete
                 </button>
               </li>

@@ -36,7 +36,7 @@ export function ChatBox({
       const reply = await send(history);
       setTurns([...history, { role: "assistant", content: reply }]);
     } catch (e) {
-      setTurns([...history, { role: "assistant", content: `⚠️ ${(e as Error).message}` }]);
+      setTurns([...history, { role: "assistant", content: `Something went wrong. ${(e as Error).message}` }]);
     } finally {
       setBusy(false);
     }
@@ -44,12 +44,17 @@ export function ChatBox({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex-1 space-y-3 overflow-y-auto p-4">
-        <Bubble role="assistant">{intro}</Bubble>
+      <div className="flex-1 space-y-4 overflow-y-auto p-5 pb-2">
+        <div className="flex items-start gap-3">
+          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-brand-50 shrink-0">
+            <span className="text-xs font-bold text-brand-700">F</span>
+          </div>
+          <p className="text-sm text-text-muted leading-relaxed">{intro}</p>
+        </div>
         {turns.length === 0 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 pt-1">
             {suggestions.map((s) => (
-              <button key={s} onClick={() => submit(s)} className="rounded-full border border-violet-200 bg-white px-3 py-1.5 text-left text-sm text-violet-800 hover:bg-violet-50">
+              <button key={s} onClick={() => submit(s)} className="rounded-md border border-border bg-surface px-3.5 py-2 text-left text-sm font-medium text-ink transition-colors hover:bg-surface-soft hover:border-brand/30">
                 {s}
               </button>
             ))}
@@ -60,11 +65,15 @@ export function ChatBox({
             {t.content}
           </Bubble>
         ))}
-        {busy && <Bubble role="assistant">Thinking…</Bubble>}
+        {busy && (
+          <Bubble role="assistant">
+            <span className="flex items-center gap-1.5 text-sm text-text-muted">Working<span className="animate-pulse">.</span></span>
+          </Bubble>
+        )}
         <div ref={endRef} />
       </div>
       <form
-        className="flex gap-2 border-t border-zinc-200 bg-white p-3"
+        className="flex gap-3 border-t border-border bg-surface p-4"
         onSubmit={(e) => {
           e.preventDefault();
           submit(input);
@@ -73,11 +82,11 @@ export function ChatBox({
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Type a message…"
-          className="h-11 flex-1 rounded-lg border border-zinc-200 px-3 text-sm outline-none focus:border-violet-500"
+          placeholder="Ask FRESIQ…"
+          className="flex-1 rounded-md border border-border bg-surface px-3.5 py-2.5 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           aria-label="Message"
         />
-        <button disabled={busy || !input.trim()} className="rounded-lg bg-violet-600 px-4 font-semibold text-white disabled:opacity-50">
+        <button disabled={busy || !input.trim()} className="btn-primary disabled:opacity-50">
           Send
         </button>
       </form>
@@ -88,7 +97,7 @@ export function ChatBox({
 function Bubble({ role, children }: { role: Turn["role"]; children: React.ReactNode }) {
   return (
     <div className={`flex ${role === "user" ? "justify-end" : "justify-start"}`}>
-      <p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-sm ${role === "user" ? "bg-violet-600 text-white" : "bg-white text-zinc-800 shadow-sm"}`}>{children}</p>
+      <p className={`max-w-[85%] whitespace-pre-wrap rounded-xl px-4 py-3 text-sm leading-relaxed ${role === "user" ? "bg-ink text-surface" : "bg-surface-soft border border-border text-ink shadow-sm"}`}>{children}</p>
     </div>
   );
 }
@@ -119,7 +128,6 @@ export function ShoppingAssistant() {
     return data.reply as string;
   }
 
-  /** The agent returns the new cart; fetch names/prices for new lines so the header stays accurate. */
   async function applyCart(lines: CartLine[]) {
     const res = await fetch("/api/cart/price", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ lines }) });
     if (!res.ok) return cart.replaceLines(lines);
@@ -135,14 +143,15 @@ export function ShoppingAssistant() {
       {panel !== "chat" && (
         <button
           onClick={() => openPanel("chat")}
-          className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-violet-600 px-5 py-3 font-semibold text-white shadow-lg hover:bg-violet-700"
+          className="fixed bottom-6 right-6 z-40 flex items-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold text-surface shadow-xl hover:bg-brand transition-colors"
+          aria-label="Open assistant"
         >
-          ✨ Ask Tezly
+          FRESIQ Assistant
         </button>
       )}
-      <Sheet open={panel === "chat"} onClose={() => openPanel(null)} title="✨ Tezly Assistant">
+      <Sheet open={panel === "chat"} onClose={() => openPanel(null)} title="FRESIQ Assistant">
         <ChatBox
-          intro="Hi! Tell me what you need — a list, a recipe, or a budget — and I'll build your cart from your nearest store."
+          intro="Tell me what you need — a recipe, a budget, or a shopping list — and I’ll build your cart from your nearest store."
           suggestions={["Ingredients for paneer butter masala for 4", "Healthy breakfast under ₹300", "Party snacks and drinks for 10", "What's in my cart?"]}
           send={send}
         />

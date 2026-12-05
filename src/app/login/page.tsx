@@ -1,5 +1,5 @@
 "use client";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { supabaseBrowser } from "@/lib/supabase/browser";
 
@@ -12,78 +12,65 @@ export default function LoginPage() {
 }
 
 function Login() {
-  const router = useRouter();
   const next = useSearchParams().get("next") ?? "/";
+  const error = useSearchParams().get("error") ?? undefined;
   const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
-  const [step, setStep] = useState<"email" | "code">("email");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
-  async function sendCode(e: React.FormEvent) {
+  async function sendMagicLink(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
-    setError(null);
-    const { error } = await supabaseBrowser().auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
+    setFormError(null);
+    const { error } = await supabaseBrowser().auth.signInWithOtp({
+      email,
+      options: {
+        shouldCreateUser: true,
+        emailRedirectTo: `${window.location.origin}/api/auth/callback?next=${encodeURIComponent(next)}`,
+      },
+    });
     setBusy(false);
-    if (error) return setError(error.message);
-    setStep("code");
-  }
-
-  async function verify(e: React.FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setError(null);
-    const { error } = await supabaseBrowser().auth.verifyOtp({ email, token: code.trim(), type: "email" });
-    setBusy(false);
-    if (error) return setError(error.message);
-    router.replace(next);
-    router.refresh();
+    if (error) return setFormError(error.message);
+    setSent(true);
   }
 
   return (
-    <div className="mx-auto max-w-sm py-12">
-      <h1 className="mb-1 text-2xl font-bold">Log in or sign up</h1>
-      <p className="mb-6 text-sm text-zinc-600">We&apos;ll email you a one-time code.</p>
-      {step === "email" ? (
-        <form onSubmit={sendCode} className="space-y-3">
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="h-12 w-full rounded-lg border border-zinc-300 px-3"
-            aria-label="Email"
-          />
-          <button disabled={busy} className="h-12 w-full rounded-lg bg-brand font-semibold text-white disabled:opacity-60">
-            {busy ? "Sending…" : "Continue"}
+    <div className="login-container">
+      <div className="login-logo">
+        <img src="/logo.svg" alt="FRESIQ" width="260" height="80" className="h-6 w-auto block" />
+      </div>
+      {sent ? (
+        <>
+          <h1 className="login-heading">Check your email</h1>
+          <p className="login-subtext">We sent a sign-in link to <b className="text-ink">{email}</b>. Open it to log in.</p>
+          <p className="login-subtext">The link will return you to this site automatically.</p>
+          <button onClick={() => setSent(false)} className="login-button">
+            Send another link
           </button>
-        </form>
+        </>
       ) : (
-        <form onSubmit={verify} className="space-y-3">
-          <p className="text-sm">
-            Code sent to <b>{email}</b>.{" "}
-            <button type="button" className="text-brand-700 underline" onClick={() => setStep("email")}>
-              Change
+        <>
+          <h1 className="login-heading">Sign in to FRESIQ</h1>
+          <p className="login-subtext">We will email you a sign-in link.</p>
+          <form onSubmit={sendMagicLink} className="login-form">
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              className="input-field"
+              aria-label="Email"
+            />
+            <button disabled={busy} className="login-button">
+              {busy ? "Sending…" : "Send link"}
             </button>
-          </p>
-          <input
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            required
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="6-digit code"
-            className="h-12 w-full rounded-lg border border-zinc-300 px-3 tracking-widest"
-            aria-label="Code"
-          />
-          <button disabled={busy} className="h-12 w-full rounded-lg bg-brand font-semibold text-white disabled:opacity-60">
-            {busy ? "Checking…" : "Verify"}
-          </button>
-        </form>
+          </form>
+          {error && <p className="login-error">{error}</p>}
+          {formError && <p className="login-error">{formError}</p>}
+        </>
       )}
-      {error && <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
     </div>
   );
 }

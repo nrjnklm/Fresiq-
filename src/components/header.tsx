@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useApp, useCart } from "./providers";
+import { ThemeToggle } from "./theme-toggle";
 
 const CartIcon = () => (
   <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -15,28 +16,28 @@ export function Header() {
   const { count } = useCart();
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-surface/80 backdrop-blur-lg">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
+    <header className="header-bar">
+      <div className="header-inner">
         <Link href="/" className="shrink-0 flex items-center gap-2 text-ink">
           <img src="/logo.svg" alt="FRESIQ" width="260" height="80" className="h-10 w-auto block" />
         </Link>
 
-        <button onClick={() => openPanel("location")} className="hidden shrink-0 flex-col items-start text-left sm:flex sm:w-56">
-          <span className="text-sm font-medium text-ink">{location?.etaMinutes ? `Delivery in ${location.etaMinutes} min` : "Set delivery location"}</span>
-          <span className="w-full truncate text-xs text-text-muted">{location?.label ?? "Choose where to deliver"}</span>
+        <button onClick={() => openPanel("location")} className="header-delivery">
+          <span className="header-delivery-title">{location?.etaMinutes ? `Delivery in ${location.etaMinutes} min` : "Set delivery location"}</span>
+          <span className="header-delivery-label">{location?.label ?? "Choose where to deliver"}</span>
         </button>
 
         <Suspense fallback={<div className="flex-1" />}>
           <SearchBox />
         </Suspense>
 
-        <Link href={userEmail ? "/account" : "/login"} className="hidden text-sm font-medium text-text-muted md:block">
+        <Link href={userEmail ? "/account" : "/login"} className="header-account-link">
           {userEmail ? "Account" : "Login"}
         </Link>
 
         <button
           onClick={() => openPanel("cart")}
-          className={`flex h-10 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-semibold transition-colors ${count ? "bg-ink text-surface" : "bg-surface-soft text-text-muted border border-border"}`}
+          className={`header-cart ${count ? "itemized" : ""}`}
         >
           <CartIcon />
           {count ? (
@@ -47,8 +48,10 @@ export function Header() {
             <span>Cart</span>
           )}
         </button>
+
+        <ThemeToggle />
       </div>
-      <button onClick={() => openPanel("location")} className="block w-full truncate border-t border-border px-4 py-1.5 text-left text-xs sm:hidden">
+      <button onClick={() => openPanel("location")} className="header-mobile-location">
         <b>{location?.etaMinutes ? `${location.etaMinutes} min` : "Set location"}</b> · {location?.label ?? "Choose where to deliver"}
       </button>
     </header>
@@ -95,7 +98,7 @@ function SearchBox() {
         onFocus={() => setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         placeholder="Search products…"
-        className="h-10 w-full rounded-md border border-border bg-surface px-4 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-0"
+        className="input-field h-10"
         aria-label="Search products"
       />
       {open && suggestions.length > 0 && (

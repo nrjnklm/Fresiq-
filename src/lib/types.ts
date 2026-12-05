@@ -26,6 +26,7 @@ export interface ProductCard {
   brand: string;
   unit: string;
   emoji: string;
+  image?: string;
   price: number;
   mrp: number;
   stock: number;

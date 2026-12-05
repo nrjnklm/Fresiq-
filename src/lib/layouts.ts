@@ -14,10 +14,18 @@ export async function homeLayout(storeId: number, etaMinutes: number | null): Pr
       type: "hero_banner",
       id: "hero",
       data: {
-        title: etaMinutes ? `Delivered in ${etaMinutes} minutes` : "Groceries in minutes",
-        subtitle: "Fresh fruits, daily essentials and more from your nearest store.",
-        cta: { label: "Shop dairy", href: categoryHref(top[0]?.slug ?? "", children.get(top[0]?.id ?? 0)?.[0]?.id ?? 0) },
+        title: etaMinutes ? `Delivered in ${etaMinutes} minutes` : "Fresh essentials, delivered.",
+        subtitle: "Editorial curation from your nearest store. Seasonal produce, pantry staples, and intelligent recommendations.",
+        cta: { label: "Explore the season", href: categoryHref(top[0]?.slug ?? "", children.get(top[0]?.id ?? 0)?.[0]?.id ?? 0) },
         tone: "green",
+      },
+    },
+    {
+      type: "category_grid",
+      id: "cats",
+      data: {
+        title: "Shop by category",
+        items: top.map((c) => ({ name: c.name, emoji: c.emoji, href: categoryHref(c.slug, children.get(c.id)?.[0]?.id ?? 0) })),
       },
     },
   ];
@@ -31,14 +39,6 @@ export async function homeLayout(storeId: number, etaMinutes: number | null): Pr
       },
     });
   }
-  blocks.push({
-    type: "category_grid",
-    id: "cats",
-    data: {
-      title: "Shop by category",
-      items: top.map((c) => ({ name: c.name, emoji: c.emoji, href: categoryHref(c.slug, children.get(c.id)?.[0]?.id ?? 0) })),
-    },
-  });
 
   const shelves = await Promise.all(
     top.slice(0, 6).map(async (c) => {

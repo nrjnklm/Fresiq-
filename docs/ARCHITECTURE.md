@@ -1,6 +1,6 @@
 # Architecture
 
-Tezly is one **Next.js 15** app (pages + API routes) on **Supabase** (Postgres + PostGIS + pgvector + Auth).
+FRESIQ is one **Next.js 15** app (pages + API routes) on **Supabase** (Postgres + PostGIS + pgvector + Auth).
 AI runs through **LangChain** (single-step tasks) and **LangGraph** (multi-step agents) with **Claude Opus 5.5**.
 The design comes from the Blinkit study in `../blinkit-study/` (see `DESIGN.md` there).
 
@@ -19,7 +19,7 @@ order support chat ───────────────▶  /api/ai/sup
 
 ## Ideas taken from the Blinkit study
 
-| Blinkit pattern | Tezly implementation |
+| Blinkit pattern | FRESIQ implementation |
 |---|---|
 | Location decides store, stock, price and ETA | `resolve_stores(lat,lng)` (PostGIS `ST_Covers` on store polygons) → `tz_loc` cookie → every page queries that store's `inventory` |
 | Cart lives in the browser; the server prices it | `providers.tsx` keeps lines in localStorage; `/api/cart/price` → `priceCart()` is the only place money is computed |

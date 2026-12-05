@@ -50,109 +50,108 @@ export default function OrderPage({ params }: { params: Promise<{ id: string }> 
     alert("Items added to your cart.");
   }
 
-  if (error) return <p className="py-20 text-center text-zinc-600">{error === "needs_login" ? "Please log in to see this order." : error}</p>;
-  if (!order) return <p className="py-20 text-center text-zinc-500">Loading order…</p>;
+  if (error) return <p className="py-20 text-center text-text-muted">{error === "needs_login" ? "Please log in to see this order." : error}</p>;
+  if (!order) return <p className="py-20 text-center text-text-muted">Loading order…</p>;
 
   const live = order.status !== "delivered" && order.status !== "cancelled";
   const stageIdx = STAGES.indexOf(order.status);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
-      <Link href="/orders" className="text-sm text-zinc-500">
+    <div className="mx-auto max-w-2xl space-y-6">
+      <Link href="/orders" className="text-[10px] font-semibold text-text-muted hover:underline uppercase tracking-widest">
         ← My orders
       </Link>
 
-      <section className={`rounded-2xl p-5 text-white ${order.status === "cancelled" ? "bg-zinc-500" : "bg-brand"}`}>
-        <p className="text-sm opacity-90">Order #{order.id}</p>
-        <h1 className="text-2xl font-bold">
-          {live ? `Arriving in ~${order.minutesLeft} min` : order.status === "delivered" ? "Delivered ✓" : "Cancelled"}
+      <section className={`rounded-md border border-border bg-surface p-5 text-ink ${order.status === "cancelled" ? "border-border bg-surface-soft" : ""}`}>
+        <p className="text-[10px] font-semibold text-text-muted uppercase tracking-widest">Order #{order.id}</p>
+        <h1 className="headline text-2xl lg:text-3xl text-ink">
+          {live ? `Arriving in ~${order.minutesLeft} min` : order.status === "delivered" ? "Delivered" : "Cancelled"}
         </h1>
-        <p className="opacity-90">{order.statusText}</p>
+        <p className="text-sm text-text-muted">{order.statusText}</p>
         {order.status !== "cancelled" && (
           <div className="mt-4 flex gap-1" aria-label="Progress">
             {STAGES.slice(1).map((s, i) => (
-              <div key={s} className={`h-1.5 flex-1 rounded-full ${i + 1 <= stageIdx ? "bg-white" : "bg-white/30"}`} title={STAGE_TEXT[s]} />
+              <div key={s} className={`h-1 flex-1 rounded-full ${i + 1 <= stageIdx ? "bg-ink" : "bg-border-soft"}`} title={STAGE_TEXT[s]} />
             ))}
           </div>
         )}
       </section>
 
       {order.rider && order.status !== "cancelled" && (
-        <section className="flex items-center gap-3 rounded-2xl bg-white p-4">
-          <span className="text-3xl">🛵</span>
+        <section className="flex items-center gap-3 rounded-md border border-border bg-surface p-4">
+          <span className="text-[12px] font-black text-ink opacity-60">DRIVER</span>
           <div>
-            <p className="font-semibold">{order.rider.name} is your delivery partner</p>
-            <p className="text-sm text-zinc-500">★ {order.rider.rating} · from {order.storeName}</p>
+            <p className="font-medium text-ink">{order.rider.name} is your delivery partner</p>
+            <p className="text-xs text-text-muted">★ {order.rider.rating} · from {order.storeName}</p>
           </div>
         </section>
       )}
 
-      <section className="rounded-2xl bg-white p-4">
-        <h2 className="mb-2 font-bold">Timeline</h2>
-        <ol className="space-y-2 text-sm">
+      <section className="rounded-md border border-border bg-surface p-5 text-sm">
+        <h2 className="mb-2 font-semibold text-ink uppercase tracking-widest text-[10px]">Timeline</h2>
+        <ol className="space-y-2 text-xs">
           {order.events.map((e, i) => (
             <li key={i} className="flex justify-between">
-              <span>{STAGE_TEXT[e.status] ?? e.status}</span>
-              <span className="text-zinc-500">{new Date(e.at).toLocaleTimeString("en-IN", { timeStyle: "short" })}</span>
+              <span className="text-text-muted">{STAGE_TEXT[e.status] ?? e.status}</span>
+              <span className="text-text-muted">{new Date(e.at).toLocaleTimeString("en-IN", { timeStyle: "short" })}</span>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="rounded-2xl bg-white p-4 text-sm">
-        <h2 className="mb-2 font-bold">{order.lines.length} item(s)</h2>
+      <section className="rounded-md border border-border bg-surface p-5 text-sm">
+        <h2 className="mb-2 font-semibold text-ink uppercase tracking-widest text-[10px]">{order.lines.length} item(s)</h2>
         {order.lines.map((l) => (
           <div key={l.variant_id} className="flex justify-between py-1">
-            <span>
-              {l.emoji} {l.qty} × {l.name} <span className="text-zinc-500">{l.unit_label}</span>
-            </span>
-            <span>{rupees(Number(l.unit_price) * l.qty)}</span>
+            <span className="text-text-muted">{l.qty} × {l.name}</span>
+            <span className="text-ink">{l.unit_label}</span>
+            <span className="font-medium text-ink">{rupees(Number(l.unit_price) * l.qty)}</span>
           </div>
         ))}
-        <div className="mt-2 space-y-1 border-t border-zinc-100 pt-2 text-zinc-600">
+        <div className="mt-3 space-y-1 border-t border-border pt-2 text-text-muted">
           <div className="flex justify-between">
             <span>Items</span>
-            <span>{rupees(order.bill.itemsTotal)}</span>
+            <span className="font-medium text-ink">{rupees(order.bill.itemsTotal)}</span>
           </div>
           <div className="flex justify-between">
             <span>Fees</span>
-            <span>{rupees(order.bill.deliveryFee + order.bill.handlingFee + order.bill.smallCartFee + order.bill.surgeFee)}</span>
+            <span className="font-medium text-ink">{rupees(order.bill.deliveryFee + order.bill.handlingFee + order.bill.smallCartFee + order.bill.surgeFee)}</span>
           </div>
           {order.bill.tip > 0 && (
             <div className="flex justify-between">
               <span>Tip</span>
-              <span>{rupees(order.bill.tip)}</span>
+              <span className="font-medium text-ink">{rupees(order.bill.tip)}</span>
             </div>
           )}
         </div>
-        <div className="mt-2 flex justify-between border-t border-zinc-100 pt-2 font-bold">
+        <div className="mt-2 flex justify-between border-t border-border pt-2 font-bold text-ink">
           <span>Paid via {order.paymentMode}</span>
           <span>{rupees(order.bill.grandTotal)}</span>
         </div>
-        <p className="mt-3 text-zinc-600">
-          Delivering to <b>{order.address.label}</b>: {order.address.line1}
+        <p className="mt-3 text-xs text-text-muted">
+          Delivering to <b className="text-ink">{order.address.label}</b>: {order.address.line1}
           {order.address.area ? `, ${order.address.area}` : ""}
         </p>
       </section>
 
       <div className="flex flex-wrap gap-2">
-        <button onClick={reorder} className="rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white">
+        <button onClick={reorder} className="btn-secondary">
           Reorder
         </button>
         {(order.status === "placed" || order.status === "confirmed") && (
-          <button onClick={cancel} className="rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-700">
+          <button onClick={cancel} className="rounded-md border border-red-100 bg-red-50 px-4 py-2 text-[11px] font-semibold text-red-900">
             Cancel order
           </button>
         )}
         {aiEnabled && (
-          <button onClick={() => setSupportOpen((v) => !v)} className="rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white">
+          <button onClick={() => setSupportOpen((v) => !v)} className="btn-secondary">
             {supportOpen ? "Close help" : "Need help with this order?"}
           </button>
         )}
       </div>
 
       {supportOpen && (
-        <section className="h-[28rem] overflow-hidden rounded-2xl border border-violet-200 bg-zinc-50">
+        <section className="rounded-md border border-border bg-surface-soft p-5">
           <ChatBox
             intro={`Hi! I can help with order #${order.id}: missing or damaged items, refunds, delivery status or cancelling.`}
             suggestions={["An item was missing", "Where is my order?", "One item was damaged", "Cancel my order"]}
