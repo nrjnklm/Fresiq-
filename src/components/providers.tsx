@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { CartLine, DeliveryLocation, ProductCard } from "@/lib/types";
+import type { CartLine, DeliveryLocation, GeoAddressComponents, ProductCard } from "@/lib/types";
 
 
 interface CartItem extends CartLine {
@@ -82,7 +82,7 @@ export function useCart() {
 
 interface AppCtx {
   location: DeliveryLocation | null;
-  setLocation: (input: { lat: number; lng: number; label: string; addressId?: number | null }) => Promise<{ serviceable: boolean }>;
+  setLocation: (input: { lat: number; lng: number; label: string; addressId?: number | null; components?: GeoAddressComponents }) => Promise<{ serviceable: boolean }>;
   aiEnabled: boolean;
   userEmail: string | null;
   panel: "cart" | "chat" | "location" | null;

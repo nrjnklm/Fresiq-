@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabaseBrowserConfigured } from "@/lib/supabase/browser";
 import { useApp } from "./providers";
 import { Sheet } from "./sheet";
+import type { GeoAddressComponents } from "@/lib/types";
 
 interface Address {
   id: number;
@@ -17,39 +18,29 @@ interface GeoResult {
   lat: number;
   lng: number;
   label: string;
-  city?: string;
+  components: GeoAddressComponents;
 }
 
 interface NominatimResult {
   lat: string;
   lon: string;
   display_name: string;
-  address?: { city?: string; town?: string; village?: string };
+  address?: {
+    city?: string;
+    town?: string;
+    village?: string;
+    county?: string;
+    suburb?: string;
+    neighbourhood?: string;
+    city_district?: string;
+    state?: string;
+    postcode?: string;
+    country?: string;
+    country_code?: string;
+  };
 }
 
-const CITY_AREAS: Record<string, GeoResult[]> = {
-  hyderabad: [
-    { label: "Gachibowli", lat: 17.4401, lng: 78.3489, city: "Hyderabad" },
-    { label: "Madhapur", lat: 17.4483, lng: 78.3915, city: "Hyderabad" },
-    { label: "Kondapur", lat: 17.4615, lng: 78.3635, city: "Hyderabad" },
-    { label: "HITEC City", lat: 17.4474, lng: 78.3762, city: "Hyderabad" },
-  ],
-  bengaluru: [
-    { label: "Koramangala", lat: 12.9352, lng: 77.6245, city: "Bengaluru" },
-    { label: "Indiranagar", lat: 12.9784, lng: 77.6408, city: "Bengaluru" },
-    { label: "Whitefield", lat: 12.9698, lng: 77.7500, city: "Bengaluru" },
-  ],
-  mumbai: [
-    { label: "Bandra", lat: 19.0596, lng: 72.8295, city: "Mumbai" },
-    { label: "Andheri", lat: 19.1197, lng: 72.8464, city: "Mumbai" },
-    { label: "Powai", lat: 19.1176, lng: 72.9061, city: "Mumbai" },
-  ],
-  delhi: [
-    { label: "Connaught Place", lat: 28.6277, lng: 77.2184, city: "Delhi" },
-    { label: "Saket", lat: 28.5243, lng: 77.2067, city: "Delhi" },
-    { label: "Dwarka", lat: 28.5892, lng: 77.0390, city: "Delhi" },
-  ],
-};
+const INDIA_COUNTRY_CODE = "in";
 
 export function LocationPicker() {
   const { panel, openPanel, setLocation, userEmail } = useApp();
@@ -59,7 +50,6 @@ export function LocationPicker() {
   const [manualAddress, setManualAddress] = useState("");
   const [geoResults, setGeoResults] = useState<GeoResult[]>([]);
   const [geoBusy, setGeoBusy] = useState(false);
-  const [detectedCity, setDetectedCity] = useState<string | null>(null);
 
   useEffect(() => {
     if (panel !== "location" || !userEmail) return;
@@ -68,13 +58,25 @@ export function LocationPicker() {
       .then((d) => setAddresses(d.addresses));
   }, [panel, userEmail]);
 
-  async function choose(input: { lat: number; lng: number; label: string; addressId?: number }) {
+  async function choose(input: {
+    lat: number;
+    lng: number;
+    label: string;
+    components?: GeoAddressComponents;
+    addressId?: number;
+  }) {
     setBusy(true);
     setMessage(null);
     try {
-      const { serviceable } = await setLocation(input);
+      const { serviceable } = await setLocation({
+        lat: input.lat,
+        lng: input.lng,
+        label: input.label,
+        addressId: input.addressId,
+        components: input.components,
+      });
       if (serviceable) openPanel(null);
-      else setMessage("Sorry, we don't deliver there yet. Try one of the areas below.");
+      else setMessage("Address accepted, but we don’t deliver to this area yet.");
     } catch (e) {
       setMessage((e as Error).message);
     } finally {
@@ -84,7 +86,7 @@ export function LocationPicker() {
 
   function useGps() {
     if (!navigator.geolocation) {
-      return setMessage("Your browser can't share location. Pick an area below.");
+      return setMessage("Your browser can’t share location. Please type your address below.");
     }
     setBusy(true);
     setMessage(null);
@@ -92,9 +94,8 @@ export function LocationPicker() {
       async (pos) => {
         const { latitude: lat, longitude: lng } = pos.coords;
         try {
-          const label = await reverseGeocode(lat, lng);
-          setDetectedCity(label.city ?? null);
-          choose({ lat, lng, label: label.label });
+          const result = await reverseGeocode(lat, lng);
+          choose({ lat, lng, label: result.label, components: result.components });
         } catch {
           choose({ lat, lng, label: "Current location" });
         }
@@ -119,7 +120,7 @@ export function LocationPicker() {
     );
   }
 
-  async function reverseGeocode(lat: number, lng: number): Promise<{ label: string; city?: string }> {
+  async function reverseGeocode(lat: number, lng: number): Promise<GeoResult> {
     try {
       const res = await fetch(
         `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=en`,
@@ -128,12 +129,11 @@ export function LocationPicker() {
       if (!res.ok) throw new Error("Reverse geocode failed");
       const data = await res.json();
       const addr = data.address ?? {};
-      const city = addr.city || addr.town || addr.village || addr.county || "";
-      const area = addr.suburb || addr.neighbourhood || addr.city_district || "";
-      const label = area ? `${area}, ${city}` : city || "Current location";
-      return { label, city: city || undefined };
+      const components = extractComponents(addr);
+      const label = buildLabel(components);
+      return { lat: Number(data.lat), lng: Number(data.lon), label, components };
     } catch {
-      return { label: "Current location" };
+      return { lat, lng, label: "Current location", components: {} };
     }
   }
 
@@ -144,18 +144,28 @@ export function LocationPicker() {
     setGeoResults([]);
     try {
       const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&accept-language=en`,
+        `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&countrycodes=${INDIA_COUNTRY_CODE}&accept-language=en&limit=5`,
         { headers: { "User-Agent": "FRESIQ/1.0" } },
       );
       if (!res.ok) throw new Error("Geocode failed");
       const data = await res.json();
-      const results: GeoResult[] = (data ?? []).slice(0, 5).map((r: NominatimResult) => ({
-        lat: Number(r.lat),
-        lng: Number(r.lon),
-        label: r.display_name || q,
-        city: r.address?.city || r.address?.town || r.address?.village || "",
-      }));
-      setGeoResults(results);
+      const results: GeoResult[] = (data ?? [])
+        .filter((r: NominatimResult) => r.address?.country_code?.toLowerCase() === INDIA_COUNTRY_CODE)
+        .slice(0, 5)
+        .map((r: NominatimResult) => {
+          const components = extractComponents(r.address);
+          return {
+            lat: Number(r.lat),
+            lng: Number(r.lon),
+            label: r.display_name || q,
+            components,
+          };
+        });
+      if (results.length === 0) {
+        setMessage("No Indian address found for that query. Try adding a city, state, or PIN code.");
+      } else {
+        setGeoResults(results);
+      }
     } catch {
       setMessage("Could not look up that address. Try entering a nearby landmark.");
     } finally {
@@ -163,7 +173,23 @@ export function LocationPicker() {
     }
   }
 
-  const popularAreas = detectedCity ? CITY_AREAS[detectedCity.toLowerCase()] ?? [] : [];
+  function extractComponents(addr: NominatimResult["address"]): GeoAddressComponents {
+    if (!addr) return {};
+    const city = addr.city || addr.town || addr.village || "";
+    return {
+      locality: addr.suburb || addr.neighbourhood || addr.city_district || null,
+      city: city || null,
+      district: addr.county || addr.city_district || null,
+      state: addr.state || null,
+      pincode: addr.postcode || null,
+      country: addr.country || "India",
+    };
+  }
+
+  function buildLabel(c: GeoAddressComponents): string {
+    const parts = [c.locality, c.city, c.state, c.pincode].filter(Boolean);
+    return parts.length > 0 ? parts.join(", ") : "Current location";
+  }
 
   if (!supabaseBrowserConfigured()) {
     return (
@@ -198,13 +224,13 @@ export function LocationPicker() {
         )}
 
         <div>
-          <p className="eyebrow text-text-muted">Enter address manually</p>
+          <p className="eyebrow text-text-muted">Enter any Indian address</p>
           <div className="flex gap-2">
             <input
               value={manualAddress}
               onChange={(e) => setManualAddress(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && geocodeAddress()}
-              placeholder="e.g. Connaught Place, Delhi"
+              placeholder="e.g. Connaught Place, New Delhi, Delhi 110001"
               className="flex-1 rounded-md border border-border bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
             />
             <button onClick={geocodeAddress} disabled={geoBusy || !manualAddress.trim()} className="px-3 py-2 rounded-md border border-border bg-surface text-sm text-ink disabled:opacity-50 hover:bg-surface-soft">
@@ -216,13 +242,18 @@ export function LocationPicker() {
               {geoResults.map((r, i) => (
                 <li key={i}>
                   <button
-                    onClick={() => choose({ lat: r.lat, lng: r.lng, label: r.label })}
+                    onClick={() => choose({ lat: r.lat, lng: r.lng, label: r.label, components: r.components })}
                     disabled={busy}
                     className="w-full flex items-center justify-between rounded-md border p-3 text-left text-sm text-ink transition-colors hover:bg-surface-soft disabled:opacity-50"
                   >
                     <div>
                       <p className="font-medium">{r.label}</p>
-                      {r.city && <p className="text-xs text-text-muted">{r.city}</p>}
+                      {r.components.city && (
+                        <p className="text-xs text-text-muted">
+                          {r.components.city}{r.components.state ? `, ${r.components.state}` : ""}
+                          {r.components.pincode ? ` • ${r.components.pincode}` : ""}
+                        </p>
+                      )}
                     </div>
                     <span className="text-[10px] font-semibold text-ink">→</span>
                   </button>
@@ -257,28 +288,6 @@ export function LocationPicker() {
             </ul>
           </div>
         )}
-
-        <div>
-          <p className="eyebrow text-text-muted">
-            {detectedCity ? `Popular areas in ${detectedCity}` : "Popular areas"}
-          </p>
-          {popularAreas.length > 0 ? (
-            <div className="grid grid-cols-2 gap-2">
-              {popularAreas.map((p) => (
-                <button
-                  key={p.label}
-                  disabled={busy}
-                  onClick={() => choose({ ...p })}
-                  className="rounded-md border border-border bg-surface px-3 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-soft disabled:opacity-50"
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <p className="text-xs text-text-muted">No popular areas for your city yet. Add a custom address above.</p>
-          )}
-        </div>
       </div>
     </Sheet>
   );

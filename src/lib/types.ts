@@ -10,6 +10,15 @@ export interface Store {
   distance_m: number;
 }
 
+export interface GeoAddressComponents {
+  locality?: string | null;
+  city?: string | null;
+  district?: string | null;
+  state?: string | null;
+  pincode?: string | null;
+  country?: string | null;
+}
+
 export interface DeliveryLocation {
   label: string;
   lat: number;
@@ -17,6 +26,12 @@ export interface DeliveryLocation {
   storeId: number | null;
   etaMinutes: number | null;
   addressId?: number | null;
+  locality?: string | null;
+  city?: string | null;
+  district?: string | null;
+  state?: string | null;
+  pincode?: string | null;
+  country?: string | null;
 }
 
 export interface ProductCard {

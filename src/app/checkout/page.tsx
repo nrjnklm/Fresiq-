@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { rupees, useApp, useCart } from "@/components/providers";
-import { PRESET_LOCATIONS } from "@/lib/config";
 import type { Bill, PricedCart } from "@/lib/types";
 
 interface Address {
@@ -218,18 +217,46 @@ export default function CheckoutPage() {
 
 function NewAddress({ onSaved }: { onSaved: (a: Address) => void }) {
   const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ label: "Home", line1: "", area: PRESET_LOCATIONS[0].label as string });
+  const [form, setForm] = useState({ label: "Home", line1: "", area: "", lat: "", lng: "" });
   const [error, setError] = useState<string | null>(null);
+  const [geoBusy, setGeoBusy] = useState(false);
+
+  async function geocodeFromForm() {
+    const q = `${form.line1}${form.area ? ", " + form.area : ""}`.trim();
+    if (!q) return;
+    setGeoBusy(true);
+    try {
+      const res = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&countrycodes=in&accept-language=en&limit=1`,
+        { headers: { "User-Agent": "FRESIQ/1.0" } },
+      );
+      if (!res.ok) throw new Error("Geocode failed");
+      const data = await res.json();
+      const r = (data ?? [])[0];
+      if (r && r.address?.country_code?.toLowerCase() === "in") {
+        setForm((f) => ({ ...f, lat: String(r.lat), lng: String(r.lon) }));
+      } else {
+        setError("No Indian address found. Please enter a more specific address.");
+      }
+    } catch {
+      setError("Could not look up coordinates. Enter lat/lng manually or use the location picker.");
+    } finally {
+      setGeoBusy(false);
+    }
+  }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    const preset = PRESET_LOCATIONS.find((p) => p.label === form.area) ?? PRESET_LOCATIONS[0];
-    const jitter = () => (Math.random() - 0.5) * 0.004;
+    const lat = Number(form.lat);
+    const lng = Number(form.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      return setError("Please enter valid coordinates (use Find to look up an address).");
+    }
     const res = await fetch("/api/addresses", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ ...form, lat: preset.lat + jitter(), lng: preset.lng + jitter() }),
+      body: JSON.stringify({ label: form.label, line1: form.line1, area: form.area, lat, lng }),
     });
     const data = await res.json();
     if (!res.ok) return setError(data.error);
@@ -260,11 +287,29 @@ function NewAddress({ onSaved }: { onSaved: (a: Address) => void }) {
         placeholder="Flat / house no., building, street"
         className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       />
-      <select value={form.area} onChange={(e) => setForm({ ...form, area: e.target.value })} className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" aria-label="Area">
-        {PRESET_LOCATIONS.map((p) => (
-          <option key={p.label}>{p.label}</option>
-        ))}
-      </select>
+      <input
+        value={form.area}
+        onChange={(e) => setForm({ ...form, area: e.target.value })}
+        placeholder="Area / locality / city (e.g. Gachibowli, Hyderabad)"
+        className="h-10 w-full rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      />
+      <div className="flex gap-2">
+        <input
+          value={form.lat}
+          onChange={(e) => setForm({ ...form, lat: e.target.value })}
+          placeholder="Lat"
+          className="flex-1 h-10 rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        />
+        <input
+          value={form.lng}
+          onChange={(e) => setForm({ ...form, lng: e.target.value })}
+          placeholder="Lng"
+          className="flex-1 h-10 rounded-md border border-border bg-surface px-3 text-sm outline-none focus:border-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+        />
+        <button type="button" onClick={geocodeFromForm} disabled={geoBusy} className="px-3 py-2 rounded-md border border-border bg-surface text-sm text-ink disabled:opacity-50 hover:bg-surface-soft">
+          {geoBusy ? "Finding…" : "Find"}
+        </button>
+      </div>
       {error && <p className="text-[10px] text-red-900">{error}</p>}
       <button className="h-10 w-full rounded-md bg-ink font-medium text-sm text-surface transition-colors hover:bg-brand">
         Save address
