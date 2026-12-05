@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { LOCATION_COOKIE } from "./config";
 import { DEFAULT_RULES, estimateEta, priceCart, type StockInfo } from "./pricing";
 import { supabaseServer } from "./supabase/server";
+import { supabaseConfigured } from "./supabase/env";
 import type { CartLine, DeliveryLocation, PricedCart, PricingRules, ProductCard, Store } from "./types";
 
 
@@ -17,6 +18,9 @@ export async function getLocation(): Promise<DeliveryLocation | null> {
 }
 
 export async function resolveLocation(lat: number, lng: number) {
+  if (!supabaseConfigured()) {
+    return { serviceable: false, stores: [], store: null, etaMinutes: null, error: "Supabase not configured" };
+  }
   const sb = await supabaseServer();
   const { data, error } = await sb.rpc("resolve_stores", { p_lat: lat, p_lng: lng });
   if (error) throw error;

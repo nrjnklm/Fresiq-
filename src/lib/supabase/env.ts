@@ -1,17 +1,25 @@
-export function supabaseUrl(): string {
+export function supabaseUrl(): string | null {
   const v = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (!v) throw new Error("NEXT_PUBLIC_SUPABASE_URL is not set. See docs/DATABASE.md.");
-  return v;
+  return v ?? null;
 }
 
-export function supabaseAnonKey(): string {
+export function supabaseAnonKey(): string | null {
   const v = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!v) throw new Error("NEXT_PUBLIC_SUPABASE_ANON_KEY is not set. See docs/DATABASE.md.");
-  return v;
+  return v ?? null;
 }
 
-export function supabaseServiceKey(): string {
+export function supabaseServiceKey(): string | null {
   const v = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!v) throw new Error("SUPABASE_SERVICE_ROLE_KEY is not set. See docs/DATABASE.md.");
-  return v;
+  return v ?? null;
+}
+
+export function supabaseConfigured(): boolean {
+  return !!supabaseUrl() && !!supabaseAnonKey();
+}
+
+export function supabaseMissingVars(): string[] {
+  const missing: string[] = [];
+  if (!supabaseUrl()) missing.push("NEXT_PUBLIC_SUPABASE_URL");
+  if (!supabaseAnonKey()) missing.push("NEXT_PUBLIC_SUPABASE_ANON_KEY");
+  return missing;
 }

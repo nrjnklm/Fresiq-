@@ -39,7 +39,9 @@ export default function AccountPage() {
   }
 
   async function logout() {
-    await supabaseBrowser().auth.signOut();
+    const sb = supabaseBrowser();
+    if (!sb) return;
+    await sb.auth.signOut();
     router.replace("/");
     router.refresh();
   }

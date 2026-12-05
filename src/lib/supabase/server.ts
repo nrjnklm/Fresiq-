@@ -2,11 +2,12 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { supabaseAnonKey, supabaseServiceKey, supabaseUrl } from "./env";
+import { supabaseAnonKey, supabaseConfigured, supabaseServiceKey, supabaseUrl } from "./env";
 
 export async function supabaseServer() {
+  if (!supabaseConfigured()) throw new Error("SUPABASE_NOT_CONFIGURED");
   const store = await cookies();
-  return createServerClient(supabaseUrl(), supabaseAnonKey(), {
+  return createServerClient(supabaseUrl()!, supabaseAnonKey()!, {
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => {
@@ -22,7 +23,8 @@ export async function supabaseServer() {
 
 /** Bypasses RLS. Only for trusted server code (placing orders, support tickets). Never send to the browser. */
 export function supabaseAdmin() {
-  return createClient(supabaseUrl(), supabaseServiceKey(), { auth: { persistSession: false } });
+  if (!supabaseConfigured()) throw new Error("SUPABASE_NOT_CONFIGURED");
+  return createClient(supabaseUrl()!, supabaseServiceKey()!, { auth: { persistSession: false } });
 }
 
 export async function currentUser() {

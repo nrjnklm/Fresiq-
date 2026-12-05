@@ -23,7 +23,12 @@ function Login() {
     e.preventDefault();
     setBusy(true);
     setFormError(null);
-    const { error } = await supabaseBrowser().auth.signInWithOtp({
+    const sb = supabaseBrowser();
+    if (!sb) {
+      setBusy(false);
+      return setFormError("Supabase not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.");
+    }
+    const { error } = await sb.auth.signInWithOtp({
       email,
       options: {
         shouldCreateUser: true,

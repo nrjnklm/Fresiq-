@@ -20,11 +20,17 @@ export async function GET(request: Request) {
     return redirect(`/login?error=missing_verification_token`);
   }
 
+  const url = supabaseUrl();
+  const key = supabaseAnonKey();
+  if (!url || !key) {
+    return redirect("/login?error=supabase_not_configured");
+  }
+
   const cookieStore = await cookies();
-  const supabase = createServerClient(supabaseUrl(), supabaseAnonKey(), {
+  const supabase = createServerClient(url, key, {
     cookies: {
       getAll: () => cookieStore.getAll(),
-      setAll: (list) => {
+      setAll: (list: { name: string; value: string; options?: Record<string, unknown> }[]) => {
         list.forEach(({ name, value, options }) => {
           try {
             cookieStore.set(name, value, options);
