@@ -26,6 +26,7 @@ export interface DeliveryLocation {
   lng: number;
   storeId: number | null;
   etaMinutes: number | null;
+  isDemo?: boolean;
   addressId?: number | null;
   locality?: string | null;
   city?: string | null;

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabaseBrowserConfigured } from "@/lib/supabase/browser";
 import { useApp } from "./providers";
 import { Sheet } from "./sheet";
+import { DEMO_LOCATIONS } from "@/lib/config";
 import type { GeoAddressComponents } from "@/lib/types";
 
 interface Address {
@@ -77,6 +78,28 @@ export function LocationPicker() {
       });
       if (serviceable) openPanel(null);
       else setMessage("Address accepted, but we don’t deliver to this area yet.");
+    } catch (e) {
+      setMessage((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function chooseDemo() {
+    const demo = DEMO_LOCATIONS[0];
+    if (!demo) return;
+    setBusy(true);
+    setMessage(null);
+    try {
+      const { serviceable } = await setLocation({
+        lat: demo.lat,
+        lng: demo.lng,
+        label: demo.label,
+        isDemo: true,
+        components: { city: demo.city, state: demo.state, country: demo.country },
+      });
+      if (serviceable) openPanel(null);
+      else setMessage("Demo location accepted, but no store is configured for simulated browsing.");
     } catch (e) {
       setMessage((e as Error).message);
     } finally {
@@ -162,7 +185,7 @@ export function LocationPicker() {
           };
         });
       if (results.length === 0) {
-        setMessage("No Indian address found for that query. Try adding a city, state, or PIN code.");
+        setMessage("No address found for that query. Try adding a city, state, or PIN code — or use the demo delivery location above to browse without an address.");
       } else {
         setGeoResults(results);
       }
@@ -222,6 +245,26 @@ export function LocationPicker() {
             {message}
           </p>
         )}
+
+        <div className="rounded-md border border-brand-100 bg-brand-50 p-4">
+          <p className="eyebrow text-text-muted">Demo delivery location</p>
+          <button
+            onClick={chooseDemo}
+            disabled={busy}
+            className="w-full flex items-center justify-start gap-3 rounded-md border p-3 text-left text-sm text-brand-700 transition-colors hover:bg-brand-100 disabled:opacity-50"
+          >
+            <span className="text-[12px]">🏪</span>
+            <div>
+              <p className="font-medium">{DEMO_LOCATIONS[0]?.label}</p>
+              <p className="text-xs text-text-muted">
+                Simulated delivery centre — no real delivery coverage
+              </p>
+            </div>
+          </button>
+          <p className="text-[10px] text-text-muted mt-2">
+            Browse the simulated grocery catalogue without sharing your location. Demo orders are simulated — no real delivery is available.
+          </p>
+        </div>
 
         <div>
           <p className="eyebrow text-text-muted">Enter any Indian address</p>

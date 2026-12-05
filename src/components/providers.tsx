@@ -82,7 +82,7 @@ export function useCart() {
 
 interface AppCtx {
   location: DeliveryLocation | null;
-  setLocation: (input: { lat: number; lng: number; label: string; addressId?: number | null; components?: GeoAddressComponents }) => Promise<{ serviceable: boolean }>;
+  setLocation: (input: { lat: number; lng: number; label: string; isDemo?: boolean; addressId?: number | null; components?: GeoAddressComponents }) => Promise<{ serviceable: boolean }>;
   aiEnabled: boolean;
   userEmail: string | null;
   panel: "cart" | "chat" | "location" | null;

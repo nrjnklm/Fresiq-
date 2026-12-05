@@ -40,6 +40,21 @@ export async function getStore(storeId: number) {
   return data;
 }
 
+export async function getDemoStore() {
+  const sb = await supabaseServer();
+  const { data } = await sb
+    .from("stores")
+    .select("id,name,type,prep_minutes,stress_level,is_disrupted,is_active")
+    .eq("type", "express")
+    .eq("is_active", true)
+    .eq("is_disrupted", false)
+    .order("id")
+    .limit(1)
+    .maybeSingle();
+  if (!data) return null;
+  return { ...data, distance_m: 0 } as Store;
+}
+
 export async function getRules(): Promise<PricingRules> {
   const sb = await supabaseServer();
   const { data } = await sb.from("pricing_rules").select("rules").eq("id", 1).maybeSingle();

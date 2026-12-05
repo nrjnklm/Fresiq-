@@ -9,6 +9,7 @@ interface LocationResponse {
     lat: number;
     lng: number;
     label: string;
+    isDemo?: boolean;
     locality?: string;
     city?: string;
     district?: string;
@@ -91,6 +92,38 @@ test.describe("FRESIQ Delivery Location API E2E Tests", () => {
       data: { lat: 17.4401, lng: 78.3489 },
     });
     expect(res.ok()).toBe(false);
+  });
+
+  // ── Scenario: Demo location selection (no GPS, no address) ──
+  test("demo location selection returns serviceable with demo store", async ({ request }) => {
+    const res = await request.post(`${BASE_URL}/api/location`, {
+      data: {
+        lat: 12.2958,
+        lng: 76.6394,
+        label: "Mysuru, Karnataka (Demo)",
+        isDemo: true,
+      },
+    });
+    expect(res.ok()).toBe(true);
+    const body: LocationResponse = await res.json();
+    expect(body.serviceable).toBe(true);
+    expect(body.location.isDemo).toBe(true);
+    expect(body.store).toBeDefined();
+    expect(body.store!.id).toBeDefined();
+  });
+
+  test("demo location label is marked as demo", async ({ request }) => {
+    const res = await request.post(`${BASE_URL}/api/location`, {
+      data: {
+        lat: 12.2958,
+        lng: 76.6394,
+        label: "Mysuru, Karnataka (Demo)",
+        isDemo: true,
+      },
+    });
+    expect(res.ok()).toBe(true);
+    const body: LocationResponse = await res.json();
+    expect(body.location.label).toContain("Demo");
   });
 
   test("API accepts valid coordinates with address components", async ({ request }) => {

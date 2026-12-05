@@ -24,7 +24,7 @@ export function Header({ isAdmin }: { isAdmin: boolean }) {
 
         <button onClick={() => openPanel("location")} className="header-delivery">
           <span className="header-delivery-title">{location?.etaMinutes ? `Delivery in ${location.etaMinutes} min` : "Set delivery location"}</span>
-          <span className="header-delivery-label">{location?.label ?? "Choose where to deliver"}</span>
+          <span className="header-delivery-label">{location?.label ?? "Choose where to deliver"}{location?.isDemo ? " (demo)" : ""}</span>
         </button>
 
         <Suspense fallback={<div className="flex-1" />}>
@@ -57,9 +57,9 @@ export function Header({ isAdmin }: { isAdmin: boolean }) {
 
         <ThemeToggle />
       </div>
-      <button onClick={() => openPanel("location")} className="header-mobile-location">
-        <b>{location?.etaMinutes ? `${location.etaMinutes} min` : "Set location"}</b> · {location?.label ?? "Choose where to deliver"}
-      </button>
+        <button onClick={() => openPanel("location")} className="header-mobile-location">
+          <b>{location?.etaMinutes ? `${location.etaMinutes} min` : "Set location"}</b> · {location?.label ?? "Choose where to deliver"}{location?.isDemo ? " (demo)" : ""}
+        </button>
     </header>
   );
 }
