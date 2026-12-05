@@ -8,7 +8,14 @@ alter table stores add column if not exists is_active boolean not null default t
 -- Update resolve_stores so only active, non-disrupted stores are returned.
 -- The app layer (resolveLocation) also filters, but pushing this into SQL
 -- keeps the coverage query correct at the database level.
-create or replace function resolve_stores(p_lat double precision, p_lng double precision)
+--
+-- PostgreSQL does not allow changing a function's return type via
+-- CREATE OR REPLACE, so drop the old definition first. Dropping the
+-- function also drops its grants; they are re-granted at the end of this
+-- migration. This does not touch table data, RLS policies, or other functions.
+drop function if exists resolve_stores(double precision, double precision);
+
+create function resolve_stores(p_lat double precision, p_lng double precision)
 returns table (id int, name text, type text, prep_minutes int, stress_level smallint,
                is_disrupted boolean, is_active boolean, distance_m double precision)
 language sql stable as $$
