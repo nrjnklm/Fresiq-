@@ -32,3 +32,16 @@ export async function currentUser() {
   const { data } = await sb.auth.getUser();
   return data.user ?? null;
 }
+
+function adminEmails(): string[] {
+  const raw = process.env.ADMIN_EMAILS ?? "";
+  return raw.split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+}
+
+/** Returns true if the current logged-in user is an admin (email in ADMIN_EMAILS). */
+export async function isAdmin(): Promise<boolean> {
+  const user = await currentUser();
+  if (!user) return false;
+  const email = (user.email ?? "").toLowerCase();
+  return adminEmails().includes(email);
+}

@@ -7,6 +7,7 @@ export interface Store {
   prep_minutes: number;
   stress_level: number;
   is_disrupted: boolean;
+  is_active: boolean;
   distance_m: number;
 }
 

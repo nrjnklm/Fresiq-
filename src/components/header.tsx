@@ -11,7 +11,7 @@ const CartIcon = () => (
   </svg>
 );
 
-export function Header() {
+export function Header({ isAdmin }: { isAdmin: boolean }) {
   const { location, openPanel, userEmail } = useApp();
   const { count } = useCart();
 
@@ -34,6 +34,12 @@ export function Header() {
         <Link href={userEmail ? "/account" : "/login"} className="header-account-link">
           {userEmail ? "Account" : "Login"}
         </Link>
+
+        {isAdmin && (
+          <Link href="/admin" className="header-account-link">
+            Admin
+          </Link>
+        )}
 
         <button
           onClick={() => openPanel("cart")}

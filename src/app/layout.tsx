@@ -9,7 +9,7 @@ import { Providers } from "@/components/providers";
 import { aiEnabled } from "@/lib/ai/model";
 import { getLocation } from "@/lib/catalog";
 import { APP_NAME, APP_TAGLINE } from "@/lib/config";
-import { currentUser } from "@/lib/supabase/server";
+import { currentUser, isAdmin } from "@/lib/supabase/server";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -28,7 +28,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1b5e20" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [location, user] = await Promise.all([getLocation(), currentUser().catch(() => null)]);
+  const [location, user, admin] = await Promise.all([
+    getLocation(),
+    currentUser().catch(() => null),
+    isAdmin().catch(() => false),
+  ]);
   return (
     <html lang="en" className={`${inter.variable} antialiased`} suppressHydrationWarning>
       <head />
@@ -46,7 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </Script>
       <body className="min-h-screen font-sans transition-colors duration-300">
         <Providers initialLocation={location} aiEnabled={aiEnabled()} userEmail={user?.email ?? null}>
-          <Header />
+          <Header isAdmin={admin} />
           <main className="mx-auto max-w-7xl px-4 py-6">{children}</main>
           <footer className="mx-auto max-w-7xl px-4 pb-24 pt-16">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-t border-border pt-8">

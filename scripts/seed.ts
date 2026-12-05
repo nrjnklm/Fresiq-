@@ -65,6 +65,7 @@ async function main() {
           service_area: circleWkt(s.lat, s.lng, s.radiusM),
           prep_minutes: s.prep,
           stress_level: s.stress,
+          is_active: true,
         })),
       )
       .select("id,name,type"),

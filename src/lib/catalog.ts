@@ -36,7 +36,7 @@ export async function resolveLocation(lat: number, lng: number) {
 
 export async function getStore(storeId: number) {
   const sb = await supabaseServer();
-  const { data } = await sb.from("stores").select("id,name,type,prep_minutes,stress_level,is_disrupted").eq("id", storeId).single();
+  const { data } = await sb.from("stores").select("id,name,type,prep_minutes,stress_level,is_disrupted,is_active").eq("id", storeId).single();
   return data;
 }
 
